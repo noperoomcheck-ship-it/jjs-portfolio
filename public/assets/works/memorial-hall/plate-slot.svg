@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" fill="none">
+  <rect width="1600" height="1200" fill="#ECE8E0"/>
+  <rect x="48" y="48" width="1504" height="1104" stroke="#B8B0A2" stroke-width="1.2"/>
+  <g stroke="#DDD8CE" stroke-width="1">
+    <path d="M48 324H1552M48 600H1552M48 876H1552"/>
+    <path d="M424 48V1152M800 48V1152M1176 48V1152"/>
+  </g>
+  <line x1="48" y1="48" x2="1552" y2="1152" stroke="#DDD8CE" stroke-width="1"/>
+  <line x1="1552" y1="48" x2="48" y2="1152" stroke="#DDD8CE" stroke-width="1"/>
+  <rect x="250" y="250" width="1100" height="700" fill="#FBF9F5" stroke="#141311" stroke-width="1.4"/>
+  <line x1="800" y1="250" x2="800" y2="950" stroke="#DDD8CE" stroke-width="1"/>
+  <line x1="250" y1="600" x2="1350" y2="600" stroke="#DDD8CE" stroke-width="1"/>
+  <rect x="370" y="340" width="320" height="180" stroke="#141311" stroke-width="1.5"/>
+  <circle cx="1060" cy="480" r="110" stroke="#9A4D32" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="310" y="750" fill="#141311" font-family="'Noto Serif KR', 'ChosunNm', Georgia, serif" font-size="44" font-weight="600">기념관 설계 — Memorial Hall</text>
+  <text x="310" y="810" fill="#7A746B" font-family="monospace" font-size="22" letter-spacing="2">02 / COMING · AWAITING GACHON UNIV. FOLDER INTAKE</text>
+  <text x="310" y="852" fill="#9A4D32" font-family="monospace" font-size="18" letter-spacing="1.5">AUTOCAD · RHINO · SKETCHUP · ARCHITECTURAL PLATE SLOT</text>
+</svg>

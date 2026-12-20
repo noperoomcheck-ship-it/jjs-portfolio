@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept C — Dark Atelier · Split Process-vs-Output | Jinseok Jeong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f0e;
+      --surface: #171715;
+      --ink: #f2efe9;
+      --ink-muted: rgba(242, 239, 233, 0.58);
+      --hairline: rgba(242, 239, 233, 0.14);
+      --cobalt: #0052ff;
+      --paper: #f5f3ee;
+      --font-display: 'Inter Tight', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Pretendard', 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      height: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .atelier-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .atelier-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 0.9rem 1.75rem;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--cobalt);
+      display: inline-block;
+    }
+
+    .project-tabs {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-tab {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-tab:hover {
+      color: var(--ink);
+    }
+
+    .project-tab.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--cobalt);
+    }
+
+    .topbar-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* 50/50 Split Workspace */
+    .split-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 55px);
+    }
+
+    /* Left: CAD Process Pane */
+    .pane-process {
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.75rem;
+      gap: 1rem;
+      background: var(--bg);
+    }
+
+    .pane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pane-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .mat-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--hairline);
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--ink);
+      border-color: rgba(242, 239, 233, 0.38);
+    }
+
+    .pill-btn.is-active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .drawing-viewport {
+      flex: 1;
+      min-height: 400px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      transition: background 0.25s ease;
+    }
+
+    .drawing-viewport.mat-paper {
+      background: var(--paper);
+    }
+
+    .drawing-viewport.mat-inverted {
+      background: #141413;
+    }
+
+    .drawing-viewport img {
+      max-width: 90%;
+      max-height: 86%;
+      object-fit: contain;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      user-select: none;
+    }
+
+    .drawing-viewport.mat-paper img {
+      mix-blend-mode: multiply;
+    }
+
+    .drawing-viewport.mat-inverted img.is-invertible {
+      filter: invert(0.92) hue-rotate(180deg) contrast(1.06);
+    }
+
+    .drawing-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 0.25rem;
+    }
+
+    .drawing-subtabs {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .subtab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid transparent;
+    }
+
+    .subtab-btn.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--cobalt);
+    }
+
+    /* Right: Output Render + Spec Pane */
+    .pane-output {
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.75rem;
+      gap: 1.25rem;
+      background: var(--surface);
+    }
+
+    .render-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: #080807;
+    }
+
+    .render-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .render-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .render-thumbs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .thumb-btn {
+      width: 64px;
+      height: 42px;
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      opacity: 0.55;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .thumb-btn.is-active,
+    .thumb-btn:hover {
+      opacity: 1;
+      border-color: var(--cobalt);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-head {
+      border-top: 1px solid var(--hairline);
+      padding-top: 1.1rem;
+    }
+
+    .project-index-line {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.4vw, 2.3rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0 0 0.55rem;
+    }
+
+    .project-thesis {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Spec Ledger */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .spec-cell {
+      padding: 0.75rem 0.65rem 0.75rem 0;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .spec-cell:last-child {
+      border-right: 0;
+      padding-left: 0.85rem;
+    }
+
+    .spec-cell:nth-child(2) {
+      padding-left: 0.85rem;
+    }
+
+    .spec-key {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .spec-val {
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    /* Materiality Swatch Strip */
+    .materiality-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .material-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .material-chip {
+      border: 1px solid var(--hairline);
+      padding: 0.55rem 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .material-swatch {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .material-info {
+      min-width: 0;
+    }
+
+    .material-name {
+      display: block;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .material-hex {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--ink-muted);
+    }
+
+    .output-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .next-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--cobalt);
+      transition: background 0.18s ease;
+    }
+
+    .next-btn:hover {
+      background: var(--cobalt);
+    }
+
+    @media (max-width: 960px) {
+      .split-stage {
+        grid-template-columns: 1fr;
+      }
+      .pane-process {
+        border-right: 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .material-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="atelier-shell">
+    <header class="atelier-topbar">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>J.J.S. · DARK ATELIER · CONCEPT C</span>
+      </div>
+
+      <nav class="project-tabs" aria-label="Project Selector">
+        <button type="button" class="project-tab is-active" data-project="flaneur">01 Flâneur</button>
+        <button type="button" class="project-tab" data-project="memorial">02 0416 memorial</button>
+        <button type="button" class="project-tab" data-project="daangn">03 Daangn Node</button>
+        <button type="button" class="project-tab" data-project="sangdaewon">04 Sangdaewon</button>
+      </nav>
+
+      <div class="topbar-meta">SPLIT PROCESS ↔ OUTPUT · ← / → KEYS</div>
+    </header>
+
+    <main class="split-stage">
+      <!-- LEFT: CAD PROCESS -->
+      <section class="pane-process" aria-label="Process and CAD Drawings">
+        <div class="pane-header">
+          <span class="pane-kicker" id="processKicker">PROCESS · CAD VECTOR PLAN</span>
+          <div class="mat-controls">
+            <button type="button" class="pill-btn is-active" id="btnPaper">Paper Mat</button>
+            <button type="button" class="pill-btn" id="btnInvert">Inverted CAD</button>
+            <button type="button" class="pill-btn" id="btnZoom">Zoom 1.0× → 1.6×</button>
+          </div>
+        </div>
+
+        <div class="drawing-viewport mat-paper" id="drawingViewport">
+          <img id="drawingImg" src="./assets/drawings/flaneur-1f-plan.svg" alt="Architectural Drawing" class="is-invertible" />
+        </div>
+
+        <div class="drawing-caption-bar">
+          <div class="drawing-subtabs" id="drawingSubtabs"></div>
+          <span class="pane-kicker" id="drawingScaleNote">SCALE 1:100 · VECTOR SVG</span>
+        </div>
+      </section>
+
+      <!-- RIGHT: COMPLETED OUTPUT & MATERIALITY -->
+      <section class="pane-output" aria-label="Completed Render and Materiality">
+        <div class="pane-header">
+          <span class="pane-kicker">OUTPUT · COMPLETED SPACE &amp; MATERIALITY</span>
+          <div class="render-thumbs" id="renderThumbs"></div>
+        </div>
+
+        <div class="render-frame">
+          <img id="renderImg" src="./assets/works/flaneur/cover-1f-gallery.jpg" alt="Completed Space Render" />
+        </div>
+
+        <div class="project-head">
+          <div class="project-index-line" id="projectIndex">PLATE 01 · CULTURAL &amp; COMMERCIAL · 2025</div>
+          <h1 class="project-title" id="projectTitle">플라뇌르 (Flâneur) Vinyl Complex</h1>
+          <p class="project-thesis" id="projectThesis"></p>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <span class="spec-key">LOCATION / SITE</span>
+            <span class="spec-val" id="specSite"></span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-key">SCOPE / ROLE</span>
+            <span class="spec-val" id="specRole"></span>
+          </div>
+          <div class="spec-cell">
+            <span class="spec-key">SCALE / TOOLS</span>
+            <span class="spec-val" id="specTools"></span>
+          </div>
+        </div>
+
+        <div class="materiality-block">
+          <span class="pane-kicker">MATERIALITY PALETTE</span>
+          <div class="material-strip" id="materialStrip"></div>
+        </div>
+
+        <div class="output-footer">
+          <span class="pane-kicker" id="footerSeq">ARCHIVE 01 / 04</span>
+          <button type="button" class="next-btn" id="nextProjectBtn">Next: 02 0416 memorial →</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        key: 'flaneur',
+        index: 'PLATE 01 · CULTURAL & COMMERCIAL · 2025',
+        title: '플라뇌르 (Flâneur) Vinyl Complex',
+        thesis: '도심 속 산책자(Flâneur)가 1층 리스닝 갤러리에서 2층 메자닌 카페, 3층 벽돌 회랑과 청음실까지 수직 보이드와 소리의 공명을 따라 유영하는 복합 문화 공간.',
+        site: 'Urban Infill Site',
+        role: 'Spatial Planning & Interior',
+        tools: 'Rhino · CAD · V-Ray',
+        drawings: [
+          { label: '1F Plan', src: './assets/drawings/flaneur-1f-plan.svg', note: 'SCALE 1:100 · VECTOR SVG', invertible: true },
+          { label: '2F Plan', src: './assets/drawings/flaneur-2f-plan.svg', note: 'SCALE 1:100 · VECTOR SVG', invertible: true },
+          { label: '3F Plan', src: './assets/drawings/flaneur-3f-plan.svg', note: 'SCALE 1:100 · VECTOR SVG', invertible: true },
+          { label: 'Urban Section', src: './assets/works/flaneur/site-urban-section.jpg', note: 'SECTION · CONTEXT', invertible: false }
+        ],
+        renders: [
+          { src: './assets/works/flaneur/cover-1f-gallery.jpg', alt: '1F Vinyl Gallery' },
+          { src: './assets/works/flaneur/1f-brick-void.jpg', alt: '1F Brick Void' },
+          { src: './assets/works/flaneur/2f-mezzanine-cafe.jpg', alt: '2F Mezzanine Cafe' },
+          { src: './assets/works/flaneur/3f-listening-room.jpg', alt: '3F Listening Room' }
+        ],
+        materials: [
+          { name: 'Red Brick', hex: '#8E4E3D' },
+          { name: 'Exposed Concrete', hex: '#BDBAB3' },
+          { name: 'Brushed Steel', hex: '#8F9396' },
+          { name: 'Warm Vinyl', hex: '#2B2623' }
+        ]
+      },
+      {
+        key: 'memorial',
+        index: 'PLATE 02 · CIVIC & MEMORIAL · 2024',
+        title: '0416 memorial — 기억의 수면과 회랑',
+        thesis: '빛과 수면의 반사, 그리고 304개의 기둥 열주와 비워진 중정을 통해 추모의 감정을 고요한 공간적 시퀀스로 치환한 기념관 프로젝트.',
+        site: 'Lakeside Memorial Park',
+        role: 'Architectural Design',
+        tools: 'Rhino · Enscape · CAD',
+        drawings: [
+          { label: 'Spatial Plate', src: './assets/works/memorial-hall/plate-slot.svg', note: 'DIAGRAM · VECTOR SVG', invertible: true },
+          { label: 'Floor Plan 1F', src: './assets/drawings/flaneur-1f-plan.svg', note: 'CAD VECTOR PLAN', invertible: true }
+        ],
+        renders: [
+          { src: './assets/works/memorial-hall/main-space-pinup.jpg', alt: 'Main Space Pinup' },
+          { src: './assets/works/memorial-hall/rescue-pillars.jpg', alt: 'Rescue Pillars' },
+          { src: './assets/works/memorial-hall/water-reflection-side.jpg', alt: 'Water Reflection' },
+          { src: './assets/works/memorial-hall/contemplation-garden.jpg', alt: 'Contemplation Garden' }
+        ],
+        materials: [
+          { name: 'Honed Concrete', hex: '#A7A8A4' },
+          { name: 'Still Water', hex: '#5D6B73' },
+          { name: 'White Oak', hex: '#C9B79C' },
+          { name: 'Matte Black', hex: '#1A1A1A' }
+        ]
+      },
+      {
+        key: 'daangn',
+        index: 'PLATE 03 · PAVILION & CIVIC · 2025',
+        title: '당근 노드 (Daangn Node Pavilion)',
+        thesis: '온라인 로컬 커뮤니티의 신뢰와 거래 행위를 오프라인 가로변 모듈러 파빌리온으로 구현한 도시 거점(Node) 시스템.',
+        site: 'Neighborhood Street Node',
+        role: 'Modular System & Branding',
+        tools: 'Rhino · Grasshopper · KeyShot',
+        drawings: [
+          { label: 'Axon Matrix', src: './assets/works/daangn-node/cover-axon-matrix.png', note: 'AXONOMETRIC · MODULE MATRIX', invertible: false },
+          { label: 'Site Context', src: './assets/works/daangn-node/site-context.png', note: 'URBAN NODE · CONTEXT', invertible: false }
+        ],
+        renders: [
+          { src: './assets/works/daangn-node/civic-platform.png', alt: 'Civic Platform' },
+          { src: './assets/works/daangn-node/module-l-community.png', alt: 'Module L Community' },
+          { src: './assets/works/daangn-node/module-m-interaction.png', alt: 'Module M Interaction' }
+        ],
+        materials: [
+          { name: 'Signal Orange', hex: '#FF6F0F' },
+          { name: 'Polycarbonate', hex: '#EDEBE6' },
+          { name: 'Upcycled Terrazzo', hex: '#D8CFC4' },
+          { name: 'Steel Pipe', hex: '#55575A' }
+        ]
+      },
+      {
+        key: 'sangdaewon',
+        index: 'PLATE 04 · LIVING LAB & INTERIOR · 2025',
+        title: '상대원3동 시니어 주거 리빙랩',
+        thesis: '노후 다세대 주택에 거주하는 시니어와 반려견의 실제 동선과 생활 행태를 관찰해, 문턱 없는 저상형 가구와 수납 모듈을 제안한 맞춤 주거 개선 프로젝트.',
+        site: 'Sangdaewon-dong, Seongnam',
+        role: 'Field Research & Interior',
+        tools: 'AutoCAD · SketchUp · Photoshop',
+        drawings: [
+          { label: 'Lifestyle Diff', src: './assets/diagrams/lifestyle_comparison_sketch.svg', note: 'BEFORE / AFTER · VECTOR SVG', invertible: true },
+          { label: 'Entrance Detail', src: './assets/diagrams/entrance_detail_sketch.svg', note: 'JOINERY DETAIL · VECTOR SVG', invertible: true },
+          { label: 'After Plan', src: './assets/diagrams/lifestyle_after_sketch.svg', note: 'PROPOSED PLAN · VECTOR SVG', invertible: true }
+        ],
+        renders: [
+          { src: './assets/works/sangdaewon/cover_concept.png', alt: 'Sangdaewon Concept' },
+          { src: './assets/sangdaewon/01_entrance_low_stool.png', alt: 'Entrance Low Stool' },
+          { src: './assets/sangdaewon/04_floor_table.png', alt: 'Floor Table' },
+          { src: './assets/sangdaewon/06_low_bed_dog.png', alt: 'Low Bed with Dog' }
+        ],
+        materials: [
+          { name: 'Birch Ply', hex: '#DFC7A7' },
+          { name: 'Warm Ivory', hex: '#F4F0E8' },
+          { name: 'Soft Charcoal', hex: '#2F2E2C' },
+          { name: 'Brushed Brass', hex: '#B59A6B' }
+        ]
+      }
+    ];
+
+    let activeProjIdx = 0;
+    let activeDrawIdx = 0;
+    let activeRenderIdx = 0;
+    let isInverted = false;
+    let isZoomed = false;
+
+    const projectTabs = document.querySelectorAll('.project-tab');
+    const drawingViewport = document.getElementById('drawingViewport');
+    const drawingImg = document.getElementById('drawingImg');
+    const drawingSubtabs = document.getElementById('drawingSubtabs');
+    const drawingScaleNote = document.getElementById('drawingScaleNote');
+    const renderImg = document.getElementById('renderImg');
+    const renderThumbs = document.getElementById('renderThumbs');
+    const projectIndex = document.getElementById('projectIndex');
+    const projectTitle = document.getElementById('projectTitle');
+    const projectThesis = document.getElementById('projectThesis');
+    const specSite = document.getElementById('specSite');
+    const specRole = document.getElementById('specRole');
+    const specTools = document.getElementById('specTools');
+    const materialStrip = document.getElementById('materialStrip');
+    const footerSeq = document.getElementById('footerSeq');
+    const nextProjectBtn = document.getElementById('nextProjectBtn');
+    const btnPaper = document.getElementById('btnPaper');
+    const btnInvert = document.getElementById('btnInvert');
+    const btnZoom = document.getElementById('btnZoom');
+
+    function applyDrawingState() {
+      const proj = PROJECTS[activeProjIdx];
+      const draw = proj.drawings[activeDrawIdx] || proj.drawings[0];
+      drawingImg.src = draw.src;
+      drawingImg.alt = `${proj.title} — ${draw.label}`;
+      drawingImg.classList.toggle('is-invertible', Boolean(draw.invertible));
+      drawingScaleNote.textContent = draw.note;
+      drawingViewport.classList.toggle('mat-paper', !isInverted);
+      drawingViewport.classList.toggle('mat-inverted', isInverted);
+      drawingImg.style.transform = isZoomed ? 'scale(1.55)' : 'scale(1)';
+      btnPaper.classList.toggle('is-active', !isInverted);
+      btnInvert.classList.toggle('is-active', isInverted);
+      btnZoom.classList.toggle('is-active', isZoomed);
+      btnZoom.textContent = isZoomed ? 'Zoom 1.6× (Reset)' : 'Zoom 1.0× → 1.6×';
+    }
+
+    function renderProject() {
+      const proj = PROJECTS[activeProjIdx];
+      const nextProj = PROJECTS[(activeProjIdx + 1) % PROJECTS.length];
+
+      projectTabs.forEach((tab, idx) => {
+        tab.classList.toggle('is-active', idx === activeProjIdx);
+      });
+
+      projectIndex.textContent = proj.index;
+      projectTitle.textContent = proj.title;
+      projectThesis.textContent = proj.thesis;
+      specSite.textContent = proj.site;
+      specRole.textContent = proj.role;
+      specTools.textContent = proj.tools;
+      footerSeq.textContent = `ARCHIVE 0${activeProjIdx + 1} / 0${PROJECTS.length}`;
+      nextProjectBtn.textContent = `Next: 0${((activeProjIdx + 1) % PROJECTS.length) + 1} ${nextProj.key === 'flaneur' ? 'Flâneur' : nextProj.key === 'memorial' ? '0416 memorial' : nextProj.key === 'daangn' ? 'Daangn Node' : 'Sangdaewon'} →`;
+
+      // Drawing subtabs
+      drawingSubtabs.innerHTML = '';
+      proj.drawings.forEach((d, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `subtab-btn ${idx === activeDrawIdx ? 'is-active' : ''}`;
+        btn.textContent = d.label;
+        btn.onclick = () => {
+          activeDrawIdx = idx;
+          isZoomed = false;
+          renderDrawingSubtabsOnly();
+          applyDrawingState();
+        };
+        drawingSubtabs.appendChild(btn);
+      });
+
+      // Renders
+      const activeRender = proj.renders[activeRenderIdx] || proj.renders[0];
+      renderImg.src = activeRender.src;
+      renderImg.alt = activeRender.alt;
+
+      renderThumbs.innerHTML = '';
+      proj.renders.forEach((r, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `thumb-btn ${idx === activeRenderIdx ? 'is-active' : ''}`;
+        btn.setAttribute('aria-label', r.alt);
+        btn.innerHTML = `<img src="${r.src}" alt="${r.alt}" />`;
+        btn.onclick = () => {
+          activeRenderIdx = idx;
+          renderImg.src = r.src;
+          renderImg.alt = r.alt;
+          renderThumbs.querySelectorAll('.thumb-btn').forEach((el, tIdx) => {
+            el.classList.toggle('is-active', tIdx === idx);
+          });
+        };
+        renderThumbs.appendChild(btn);
+      });
+
+      // Materiality
+      materialStrip.innerHTML = proj.materials
+        .map(
+          (m) => `
+          <div class="material-chip">
+            <span class="material-swatch" style="background:${m.hex}" aria-hidden="true"></span>
+            <div class="material-info">
+              <span class="material-name">${m.name}</span>
+              <span class="material-hex">${m.hex}</span>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      applyDrawingState();
+    }
+
+    function renderDrawingSubtabsOnly() {
+      drawingSubtabs.querySelectorAll('.subtab-btn').forEach((el, idx) => {
+        el.classList.toggle('is-active', idx === activeDrawIdx);
+      });
+    }
+
+    function selectProject(idx) {
+      activeProjIdx = (idx + PROJECTS.length) % PROJECTS.length;
+      activeDrawIdx = 0;
+      activeRenderIdx = 0;
+      isZoomed = false;
+      renderProject();
+    }
+
+    projectTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectProject(idx));
+    });
+
+    nextProjectBtn.addEventListener('click', () => selectProject(activeProjIdx + 1));
+
+    btnPaper.addEventListener('click', () => {
+      isInverted = false;
+      applyDrawingState();
+    });
+
+    btnInvert.addEventListener('click', () => {
+      isInverted = true;
+      applyDrawingState();
+    });
+
+    btnZoom.addEventListener('click', () => {
+      isZoomed = !isZoomed;
+      applyDrawingState();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') selectProject(activeProjIdx + 1);
+      if (e.key === 'ArrowLeft') selectProject(activeProjIdx - 1);
+    });
+
+    renderProject();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": "4.0.0",
+  "meta": {
+    "portfolioId": "da-awwwards-showcase-v4",
+    "lastUpdated": "2026-12-10",
+    "language": "ko",
+    "brandingMode": "personal_independent",
+    "siteUrl": ""
+  },
+  "heroCopy": {
+    "eyebrow": "",
+    "displayTitle": "CINEMATIC DESIGNER,",
+    "archiveBadge": "",
+    "creditLabel": "J.J.S.",
+    "creditRole": "",
+    "featuredSpotlight": {
+      "kicker": "",
+      "title": "0416 memorial",
+      "meta": "2025 / 2-2 · 가천대학교 실내건축종합설계 · 안산 화랑유원지",
+      "description": "집단적 슬픔을 강요하기보다 각자의 거리와 속도로 머무는 ‘자유로운 추모의 공간’을 제안합니다. 거친 콘크리트 매스 사이로 호수의 수평선이 열리고, 수면 위에 놓인 304개의 빈 의자가 조용한 여운을 건넵니다.",
+      "primaryCta": "작품 자세히 보기 ↗",
+      "secondaryCta": "All Works ↓"
+    },
+    "elementsEyebrow": "Elements",
+    "elementsHeading": "See the highlights of selected works.",
+    "paletteEyebrow": "Font & Color",
+    "paletteHeading": "Interior Space design — typographic clarity & lived space.",
+    "statementHeading": "감정을 공간으로 표현하는 디자이너, 정진석입니다.",
+    "statementBody": "AutoCAD·Rhino 기반의 정교한 2D 도면 설계와 SketchUp·Enscape·V-Ray 3D 시각화를 바탕으로, 도심 리노베이션·모듈러 파빌리온·고령자 주거 개선까지 공간의 밀도와 서사를 구축합니다.",
+    "insideLookEyebrow": "Inside Look",
+    "insideLookHeading": "Monochrome vector linework & ergonomic elevation studies.",
+    "indexEyebrow": "Archive Ledger",
+    "indexHeading": "Complete Index & Forthcoming Slots",
+    "disciplineTags": [
+      "Spatial Design",
+      "Rhino · AutoCAD",
+      "SketchUp · V-Ray · Enscape",
+      "Furniture Elevation",
+      "Pet Co-living",
+      "Exhibition Curation"
+    ]
+  },
+  "spatialFocusMetrics": [
+    {
+      "id": "residential",
+      "label": "Residential & Living Lab",
+      "weightLabel": "40%",
+      "scoreValue": "04 · SANGDAEWON",
+      "fillPercent": 86
+    },
+    {
+      "id": "threshold",
+      "label": "Spatial Renovation & Sequence",
+      "weightLabel": "25%",
+      "scoreValue": "01 · FLÂNEUR",
+      "fillPercent": 82
+    },
+    {
+      "id": "exhibition",
+      "label": "Pavilion & Memorial Narrative",
+      "weightLabel": "20%",
+      "scoreValue": "02 · 03 ARCHIVE",
+      "fillPercent": 76
+    },
+    {
+      "id": "craft",
+      "label": "CAD Drawing & Ergonomics",
+      "weightLabel": "15%",
+      "scoreValue": "2D · 3D SUITE",
+      "fillPercent": 80
+    }
+  ],
+  "siteConfig": {
+    "heroLayout": "awwwards_showcase_stage",
+    "navigationMode": "awwwards_topbar_and_float",
+    "detailViewMode": "compare_toggle",
+    "aboutMode": "left_split_drawer",
+    "archiveDisplay": {
+      "allowDynamicCategories": true,
+      "minRecommendedWorks": 6,
+      "showForthcomingSlots": true,
+      "useMonoSpecMetadata": false,
+      "useBorderlessPlates": true,
+      "enableFloatingBottomPill": true,
+      "primaryCompareViews": [
+        "grid",
+        "orbit"
+      ],
+      "showInlineSuperscriptFilter": true,
+      "enableArchiveCompareSwitcher": true,
+      "defaultArchiveView": "grid"
+    },
+    "themeCustomization": {
+      "baseMood": "awwwards_light_editorial",
+      "activePreset": "awwwards_light_editorial",
+      "availablePresets": [
+        "awwwards_light_editorial",
+        "dark_atelier",
+        "paper_terracotta",
+        "pure_monochrome"
+      ],
+      "typographyMood": "inter_tight_pretendard_sans",
+      "swatchCards": [
+        {
+          "label": "HEX #FFF083",
+          "hex": "#FFF083",
+          "inkHex": "#222222"
+        },
+        {
+          "label": "HEX #E9E9E9",
+          "hex": "#E9E9E9",
+          "inkHex": "#222222"
+        },
+        {
+          "label": "HEX #F8F8F8",
+          "hex": "#F8F8F8",
+          "inkHex": "#222222"
+        },
+        {
+          "label": "HEX #191718",
+          "hex": "#191718",
+          "inkHex": "#FFFFFF"
+        }
+      ],
+      "enableThemeSwitcher": true,
+      "referencePending": false,
+      "referenceSources": [
+        {
+          "type": "awwwards_showcase",
+          "value": "https://www.awwwards.com/sites/griflan-labs",
+          "note": "Light #E9E9E9/#F8F8F8 editorial canvas + 16px #191718 dark showcase frame"
+        }
+      ],
+      "tokenOverrides": {}
+    },
+    "projectCategories": [
+      {
+        "id": "spatial-architecture",
+        "label": "공간 · 건축 설계",
+        "shortLabel": "Spatial & Architecture",
+        "description": "기념관 설계 등 건축·공간 계획 작업",
+        "isSpare": false,
+        "order": 1
+      },
+      {
+        "id": "interior-exhibition",
+        "label": "인테리어 · 전시 · 파빌리온",
+        "shortLabel": "Interior & Exhibition",
+        "description": "리노베이션, 모듈러 파빌리온, 전시 공간 및 물성 실험",
+        "isSpare": false,
+        "order": 2
+      },
+      {
+        "id": "p-semester",
+        "label": "P-학기제 리빙 랩",
+        "shortLabel": "P-Semester",
+        "description": "상대원3동 어르신 댁 인테리어 개선 (진행 중)",
+        "isSpare": false,
+        "order": 3
+      },
+      {
+        "id": "visual-editorial",
+        "label": "시각 · 브랜딩 · UX",
+        "shortLabel": "Visual & UX",
+        "description": "향후 추가 작업물을 위한 유연한 여유 카테고리",
+        "isSpare": true,
+        "order": 4
+      }
+    ],
+    "features": {
+      "enableCategoryFilter": true,
+      "enableSearchFilter": true,
+      "enableLightboxZoom": true,
+      "enableCadPanZoom": true,
+      "enableDetailCompareSwitcher": true,
+      "enableBeforeAfterSlider": true,
+      "enablePdfPrint": false,
+      "showOngoingStamp": true,
+      "enableDatumRuler": true,
+      "enableGridIndexToggle": true,
+      "enablePlateCrosshair": true
+    }
+  },
+  "owner": {
+    "name": "정진석",
+    "englishName": "Jinseok Jeong",
+    "brandName": "Interior Space design",
+    "headlineRole": "Interior Space design",
+    "tagline": "감정을 공간으로 표현하는 디자이너, 정진석입니다.",
+    "aboutShort": "감정을 공간으로 표현하는 디자이너, 정진석입니다.",
+    "aboutFull": "감정을 공간으로 표현하는 디자이너, 정진석입니다. 대지의 맥락을 해석한 건축·리노베이션부터 모듈러 파빌리온, 어르신의 생활 고도를 높이는 주거 인테리어 개선까지 도면과 공간 서사의 접점을 기록합니다.",
+    "personalityKeywords": [
+      "Interior Space design",
+      "Cinematic",
+      "D5 Render",
+      "Spatial Narrative"
+    ],
+    "avatar": {
+      "type": "monogram",
+      "url": "",
+      "fallbackInitials": "Interior Space design",
+      "monogramCaption": "CINEMATIC DESIGNER, J.J.S."
+    },
+    "contactAndLinks": {
+      "email": "studio@archive.local",
+      "location": "Seoul / Seongnam, KR",
+      "instagram": "",
+      "behance": "",
+      "notion": "",
+      "github": "",
+      "linkedin": "",
+      "blog": "",
+      "resumePdfPath": "",
+      "customLinks": []
+    },
+    "privacy": {
+      "showEmail": true,
+      "showResumeDownload": false
+    }
+  },
+  "resume": {
+    "education": [
+      {
+        "school": "가천대학교",
+        "major": "실내건축학과",
+        "period": "2023 — 2026",
+        "status": "재학 · P-학기제 참여",
+        "note": ""
+      }
+    ],
+    "experiences": [
+      {
+        "title": "상대원3동 어르신 댁 인테리어 개선 P-학기제",
+        "organization": "성남시 상대원3동 리빙 랩 (Team 3)",
+        "period": "2026.09 — 2026.12",
+        "type": "진행 중 · 공간·도면·3D 설계",
+        "description": "81세 어르신(위암 수술·척추/심장 질환)·7kg 반려견 동거 1.5룸 반지하 안방·현관 5:5 생활 고도 상승 설계"
+      }
+    ],
+    "awardsAndCertifications": [],
+    "skills": [
+      {
+        "category": "2D CAD & DRAFTING",
+        "items": [
+          {
+            "name": "AutoCAD",
+            "level": "advanced"
+          }
+        ]
+      },
+      {
+        "category": "3D MODELING & VISUALIZATION",
+        "items": [
+          {
+            "name": "SketchUp",
+            "level": "advanced"
+          },
+          {
+            "name": "D5 Render",
+            "level": "advanced"
+          }
+        ]
+      },
+      {
+        "category": "GRAPHIC & LAYOUT",
+        "items": [
+          {
+            "name": "Adobe Photoshop",
+            "level": "advanced"
+          },
+          {
+            "name": "Adobe Illustrator",
+            "level": "advanced"
+          },
+          {
+            "name": "Figma",
+            "level": "intermediate"
+          }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "project-01",
+      "indexNumber": "01",
+      "slug": "flaneur-vinyl-complex",
+      "order": 1,
+      "isFeatured": true,
+      "isPublished": true,
+      "slotState": "published",
+      "isPlaceholderSlot": false,
+      "dataStage": "completed",
+      "monoSpecLine": "01 / INTERIOR · RENOVATION · AUTOCAD · SKETCHUP",
+      "elementTag": "01 SPACE",
+      "sourceOrigin": "scratch/extracted_*.jpg -> app/public/assets/works/flaneur/",
+      "title": "플라뇌르 (Flâneur — 골목을 거닐다)",
+      "subtitle": "회현동 봉제 미싱 작업장 → 3층 바이닐(LP) 아카이브 & 청음 복합문화시설",
+      "oneLiner": "기존 철근 콘크리트 라멘 구조를 보존하고, 회현동 골목의 붉은 벽돌과 파편적 시퀀스를 실내로 확장한 리노베이션 계획안",
+      "categoryId": "interior-exhibition",
+      "tags": [
+        "리노베이션",
+        "복합문화공간",
+        "물성대비"
+      ],
+      "period": {
+        "startDate": "2026-10",
+        "endDate": "2026-10"
+      },
+      "clientOrContext": "한국실내디자인학회 추계학술발표대회 학부생 세션",
+      "collaboration": {
+        "projectType": "individual",
+        "hideRoleDivision": true,
+        "teamSize": 1,
+        "myRole": "공간 리노베이션 설계 · 3D 투시도 · 물성 계획",
+        "myResponsibilities": [
+          "서울 중구 회현동1가 도시·골목 맥락 및 경사지 단면 분석",
+          "1F 바이닐 전시장 · 2F 메자닌 카페 · 3F 유리블록 청음공간 수직 시퀀스 설계",
+          "적벽돌·노출 콘크리트·월넛 우드·유리블록 물성 대비 3D 시각화"
+        ]
+      },
+      "coverMedia": {
+        "thumbnailUrl": "./assets/works/flaneur/cover-1f-gallery.jpg",
+        "alt": "플라뇌르 1층 바이닐 전시 갤러리와 2층 메자닌 브릿지 투시도",
+        "aspectRatio": "16:10",
+        "fallbackKeyword": "01 / FLÂNEUR"
+      },
+      "overview": {
+        "background": "서울특별시 중구 회현동1가 100-79의 기존 봉제 미싱 가내수공업 작업장을 보존·재해석하여, 명동의 평면적 소비 가로와 대비되는 수직적 골목 탐색의 문화 거점을 제안했습니다.",
+        "challenge": "오래된 철근 콘크리트 라멘 골조와 협소한 대지 조건 안에서 1층의 공공 전시, 2층의 체류형 카페, 3층의 독립된 청음 경험을 하나의 보행 흐름으로 연결해야 했습니다.",
+        "concept": "도시 산책자(Flâneur)가 골목의 비효율을 즐기듯, 외부 적벽돌과 유리블록 필터 파사드·보이드 난간을 따라 층별로 빛과 소리의 밀도가 달라지는 3층 바이닐 센터.",
+        "targetOrSiteInfo": "서울특별시 중구 회현동1가 100-79 (1F 전시장 / 2F 카페 / 3F 청음공간)",
+        "toolsUsed": [
+          "AutoCAD",
+          "SketchUp",
+          "Enscape",
+          "V-Ray"
+        ]
+      },
+      "curatedItems": [],
+      "outcomes": {
+        "summary": "기존 봉제 작업장의 구조적 기억을 살린 적응적 재사용(Adaptive Reuse) 모델 및 3개 층 3D 공간 시퀀스 도판 완성"
+      },
+      "processSteps": [
+        {
+          "stepOrder": 1,
+          "phaseTitle": "01 · 회현동 도시 단면 & 노리맵(Nolli Map) 분석",
+          "stage": "stage1",
+          "status": "ready",
+          "description": "명동 평면 가로와 대비되는 회현동 남산 경사지 골목 조직과 수직 단면 맥락을 분석했습니다.",
+          "media": [
+            {
+              "type": "diagram",
+              "url": "./assets/works/flaneur/site-urban-section.jpg",
+              "caption": "회현동 경사지 도시 단면 스케치"
+            },
+            {
+              "type": "diagram",
+              "url": "./assets/works/flaneur/site-nolli-map.jpg",
+              "caption": "회현동 골목 조직 Nolli Figure-Ground"
+            }
+          ]
+        },
+        {
+          "stepOrder": 2,
+          "phaseTitle": "02 · 1F 전시 · 2F 메자닌 · 3F 청음실 공간 전개",
+          "stage": "stage1",
+          "status": "ready",
+          "description": "1층 선형 바이닐 아카이브 벽면, 2층 보이드 난간 바 좌석, 3층 유리블록 방음 청음실로 이어지는 물성과 조도를 설계했습니다.",
+          "media": [
+            {
+              "type": "3d_render",
+              "url": "./assets/works/flaneur/2f-mezzanine-cafe.jpg",
+              "caption": "2층 메자닌 카페 및 1층 보이드 조망"
+            },
+            {
+              "type": "3d_render",
+              "url": "./assets/works/flaneur/3f-listening-room.jpg",
+              "caption": "3층 유리블록 파사드 청음실"
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "id": "fl-gal-01",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "1F 바이닐 전시장 & 2F 보이드 뷰",
+          "caption": "기존 적벽돌 조적벽과 선형 LP 아카이브 수납, 자연광 유입 시퀀스",
+          "url": "./assets/works/flaneur/cover-1f-gallery.jpg",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "fl-gal-02",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "2F 메자닌 카페 & 스틸 난간",
+          "caption": "1층 전시와 3층 청음 공간을 잇는 완충 체류 영역",
+          "url": "./assets/works/flaneur/2f-mezzanine-cafe.jpg",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "fl-gal-03",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "3F 유리블록 필터 청음 공간",
+          "caption": "도시 소음을 차단하고 확산광을 들이는 유리블록 파사드와 흡음 패널",
+          "url": "./assets/works/flaneur/3f-listening-room.jpg",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "fl-gal-04",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "턴테이블 벤치 디테일 & 월넛 물성",
+          "caption": "월넛 우드와 스톤 베이스가 결합된 아날로그 청음 가구",
+          "url": "./assets/works/flaneur/detail-turntable.jpg",
+          "aspectRatio": "4:3"
+        },
+        {
+          "id": "fl-gal-05",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "회현동 남산 경사지 도시 단면도",
+          "caption": "평면적 명동과 입체적 회현동 골목의 단면 대비",
+          "url": "./assets/works/flaneur/site-urban-section.jpg",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "fl-gal-06",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "회현동 골목길 Figure-Ground 분석",
+          "caption": "파편화된 골목 결절점과 대지 진입 동선",
+          "url": "./assets/works/flaneur/site-nolli-map.jpg",
+          "aspectRatio": "4:3"
+        }
+      ],
+      "embeddedDeliverables": {
+        "documents": [],
+        "sketchDiagrams": [
+          {
+            "id": "fl-1f",
+            "title": "1F Plan",
+            "svgPath": "./assets/drawings/flaneur-1f-plan.svg",
+            "requiresLightPaperMat": true
+          },
+          {
+            "id": "fl-2f",
+            "title": "2F Plan",
+            "svgPath": "./assets/drawings/flaneur-2f-plan.svg",
+            "requiresLightPaperMat": true
+          },
+          {
+            "id": "fl-3f",
+            "title": "3F Plan",
+            "svgPath": "./assets/drawings/flaneur-3f-plan.svg",
+            "requiresLightPaperMat": true
+          }
+        ]
+      },
+      "caseStudies": [],
+      "retrospective": {
+        "takeaways": "기존 노후 산업 건축의 구조와 재료를 덜어내고 남기며 새로운 문화 프로그램으로 치환하는 적응적 재사용 프로세스를 탐구했습니다.",
+        "improvements": "실제 음향 잔향 계측 데이터 및 추가 단면 도판 보완 가능"
+      },
+      "prepStatus": {
+        "stage1Ready": "ready",
+        "stage2Ready": "ready",
+        "textReady": "ready"
+      }
+    },
+    {
+      "id": "project-02",
+      "indexNumber": "02",
+      "slug": "memorial-hall-gacheon",
+      "order": 2,
+      "isFeatured": true,
+      "isPublished": true,
+      "slotState": "published",
+      "isPlaceholderSlot": false,
+      "dataStage": "completed",
+      "monoSpecLine": "02 / MEMORIAL ARCHITECTURE · AUTOCAD · SKETCHUP · D5 RENDER",
+      "elementTag": "02 MEMORIAL",
+      "sourceOrigin": "가천대학교 실건종설 — 메모리얼 패널 2.ai & 2-2 메모리얼 설계 RENDERS",
+      "intakeSlot": {
+        "folderExpected": "가천대학교 실건종설- 기념관 설계",
+        "notes": "안산 화랑유원지 0416 memorial 메인 수공간·구조 희생자 추모 기둥·사색의 정원 실사 렌더 반영 완료"
+      },
+      "title": "0416 memorial",
+      "subtitle": "자유로운 추모의 공간 — 경기도 안산 화랑유원지 기념관 설계",
+      "oneLiner": "집단적 슬픔을 강요하기보다 각자의 애도 과정을 돕기 위해, 호수를 향해 열린 304개의 빈 의자와 지하 구조희생자 추모 공간·사색의 정원을 다층적으로 엮은 0416 기념관 설계입니다.",
+      "categoryId": "spatial-architecture",
+      "tags": [
+        "0416 memorial",
+        "추모공간",
+        "안산 화랑유원지"
+      ],
+      "period": {
+        "startDate": "2025-09",
+        "endDate": "2025-12"
+      },
+      "clientOrContext": "가천대학교 실내건축종합설계 (2025 / 2-2)",
+      "collaboration": {
+        "projectType": "individual",
+        "hideRoleDivision": true,
+        "teamSize": 1,
+        "myRole": "건축·공간 설계 · 동선/단면 계획 · D5 시각화",
+        "myResponsibilities": [
+          "안산 화랑유원지 호수 수공간을 실내로 끌어들이는 수평 개구부 및 304석 빈 의자 홀 설계",
+          "지하 구조희생자 추모 기둥 홀 · 타임라인 경사 진입로 · 사색의 정원 다층 동선 구축",
+          "AutoCAD·SketchUp·D5 Render 기반 투시도, 단면 다이어그램 및 최종 핀업 패널 제작"
+        ]
+      },
+      "coverMedia": {
+        "thumbnailUrl": "./assets/works/memorial-hall/main-chairs-lake.jpg",
+        "alt": "0416 memorial 메인 공간 — 호수를 바라보며 수공간 위에 놓인 304개의 빈 의자",
+        "aspectRatio": "4:3",
+        "fallbackKeyword": "02 / 0416 MEMORIAL"
+      },
+      "overview": {
+        "background": "경기도 안산시 화랑유원지는 세월호 참사 최다 희생자인 단원고 인근이자 합동분향소가 세워졌던 곳으로, 기존 추모공간의 획일적 애도 방식에서 벗어나 방문객 각자가 자신만의 거리와 속도로 애도할 수 있는 '선택지'를 제안했습니다.",
+        "challenge": "참사 희생자 304명과 구조 중 순직한 구조희생자들의 기억을 동시에 기리면서도, 지하의 좁고 어두운 감응 공간에서 사색의 정원과 수평선 호수까지 감정 흐름이 자연스럽게 이어져야 했습니다.",
+        "concept": "슬픔을 강요하지 않는 '자유로운 추모의 공간'을 핵심 개념으로 삼아, 수면 위에 놓인 304개의 빈 의자 뒤로 호수가 확장되는 메인 홀과 빛의 기둥이 선 지하 공간, 완충지대인 사색의 정원을 하나의 흐름으로 설계했습니다.",
+        "targetOrSiteInfo": "경기도 안산시 단원구 화랑유원지 일대 (2025 / 2-2 실내건축종합설계)",
+        "toolsUsed": [
+          "AutoCAD",
+          "SketchUp",
+          "D5 Render",
+          "Adobe Photoshop",
+          "Adobe Illustrator"
+        ]
+      },
+      "curatedItems": [],
+      "outcomes": {
+        "summary": "수공간 위 304개 의자 홀·지하 추모 기둥·사색의 정원 D5 고화질 렌더링 및 1:200~1:400 도면·모형 핀업 완료"
+      },
+      "processSteps": [
+        {
+          "stepOrder": 1,
+          "phaseTitle": "Main Space · 수공간 위 304개의 빈 의자",
+          "stage": "stage1",
+          "status": "completed",
+          "description": "거친 콘크리트 매스 사이로 수평선과 호수가 열리며, 수면 위에 놓인 304개의 빈 의자가 조용한 상실감과 공간의 여운을 전합니다.",
+          "media": [
+            {
+              "type": "render",
+              "url": "./assets/works/memorial-hall/main-chairs-lake.jpg",
+              "caption": "Main Space — 호수 수평선을 액자처럼 담아낸 304개 의자 홀"
+            }
+          ]
+        },
+        {
+          "stepOrder": 2,
+          "phaseTitle": "Subterranean Pillars · 사색의 정원 & 지하 추모 공간",
+          "stage": "stage1",
+          "status": "completed",
+          "description": "완충지대인 사색의 정원(천창)과 침수희생자 공간 아래에 위치한 구조희생자 기둥 홀을 통해 기억의 깊이를 더했습니다.",
+          "media": [
+            {
+              "type": "render",
+              "url": "./assets/works/memorial-hall/rescue-pillars.jpg",
+              "caption": "지하 구조희생자 추모 기둥 홀"
+            },
+            {
+              "type": "render",
+              "url": "./assets/works/memorial-hall/contemplation-garden.jpg",
+              "caption": "모든 동선을 잇는 완충지대 · 사색의 정원"
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "id": "mh-gal-01",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "01 / Main Space — 304개의 빈 의자와 호수 수평선",
+          "caption": "참사 희생자 수를 상징하는 304개의 빈 의자가 수공간 위에 배치되어 뒤편 호수로 시선이 확장됩니다.",
+          "url": "./assets/works/memorial-hall/main-chairs-lake.jpg",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "mh-gal-02",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "02 / Detail — 빈 의자 위 흰 국화",
+          "caption": "물결 빛이 비치는 거친 바닥과 빈 의자 위의 추모 디테일",
+          "url": "./assets/works/memorial-hall/chair-flower-detail.jpg",
+          "aspectRatio": "4:3"
+        },
+        {
+          "id": "mh-gal-03",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "03 / Subterranean — 구조희생자 추모 공간",
+          "caption": "침수희생자 추모공간 지하에 자리한 빛의 기둥으로 구조희생자들의 용기를 상징합니다.",
+          "url": "./assets/works/memorial-hall/rescue-pillars.jpg",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "mh-gal-04",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "04 / 사색의 정원 (Contemplation Garden)",
+          "caption": "모든 동선에서 거쳐가는 완충지대로, 태양의 각도에 따라 공간의 표정이 달라집니다.",
+          "url": "./assets/works/memorial-hall/contemplation-garden.jpg",
+          "aspectRatio": "4:3"
+        },
+        {
+          "id": "mh-gal-05",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "05 / 경사 램프와 다층 진입 시퀀스",
+          "caption": "지상 정원과 지하 추모 홀이 교차하는 다층적 동선 구성",
+          "url": "./assets/works/memorial-hall/entrance-ramp.jpg",
+          "aspectRatio": "4:3"
+        },
+        {
+          "id": "mh-gal-06",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "06 / 수공간 측면 역광 컷",
+          "caption": "호수 수면에 반사되는 햇빛과 의자의 실루엣",
+          "url": "./assets/works/memorial-hall/water-reflection-side.jpg",
+          "aspectRatio": "4:3"
+        }
+      ],
+      "embeddedDeliverables": {
+        "documents": [],
+        "sketchDiagrams": [
+          {
+            "id": "mh-plan",
+            "title": "Plan (1:400)",
+            "pngPath": "./assets/drawings/memorial-plan.png",
+            "requiresLightPaperMat": true
+          },
+          {
+            "id": "mh-sec",
+            "title": "Cross Section (1:300)",
+            "pngPath": "./assets/drawings/memorial-section.png",
+            "requiresLightPaperMat": true
+          }
+        ]
+      },
+      "caseStudies": [],
+      "retrospective": {
+        "takeaways": "물성과 빛의 개구부만으로 방문객 각자의 애도 방식과 감정의 여백을 열어주는 건축적 '선택지'를 설계한 프로젝트입니다."
+      },
+      "prepStatus": {
+        "stage1Ready": "ready",
+        "stage2Ready": "ready",
+        "textReady": "ready"
+      }
+    },
+    {
+      "id": "project-03",
+      "indexNumber": "03",
+      "slug": "daangn-node-pavilion",
+      "order": 3,
+      "isFeatured": true,
+      "isPublished": true,
+      "slotState": "published",
+      "isPlaceholderSlot": false,
+      "dataStage": "completed",
+      "monoSpecLine": "03 / PAVILION · EXHIBITION · AUTOCAD · SKETCHUP",
+      "elementTag": "03 PAVILION",
+      "sourceOrigin": "scratch/page_originals & terrazzo -> app/public/assets/works/daangn-node/",
+      "title": "당근 노드 프로젝트 (Daangn Node)",
+      "subtitle": "마포구 망원동 하이퍼로컬 모듈러 파빌리온 & 물성 스터디",
+      "oneLiner": "6×6m 단위 모듈·12×12m 클러스터 파빌리온 설계부터 테라조 스텐실·오크·폴리카보네이트 물성 실험까지 통합한 브랜드 공간 프로젝트",
+      "categoryId": "interior-exhibition",
+      "tags": [
+        "모듈러파빌리온",
+        "브랜드공간",
+        "테라조"
+      ],
+      "period": {
+        "startDate": "2026-10",
+        "endDate": "2026-11"
+      },
+      "clientOrContext": "망원동 모듈러 파빌리온 시스템 제안",
+      "collaboration": {
+        "projectType": "individual",
+        "hideRoleDivision": true,
+        "teamSize": 1,
+        "myRole": "파빌리온 모듈 설계 · 물성/테라조 스터디 · 공간 그래픽",
+        "myResponsibilities": [
+          "망원역·망원시장·저층 주거·한강공원을 잇는 S·M·L 12유닛 모듈러 파빌리온 설계",
+          "오렌지 테라조 스텐실, 리브드 폴리카보네이트, 웜 오크 플로어 물성 팔레트 구축",
+          "아키텍처 아이소메트릭 도판 및 프레젠테이션 시스템 시각화"
+        ]
+      },
+      "coverMedia": {
+        "thumbnailUrl": "./assets/works/daangn-node/cover-axon-matrix.png",
+        "alt": "당근 노드 프로젝트 12개 모듈러 파빌리온 아이소메트릭 매트릭스",
+        "aspectRatio": "16:9",
+        "fallbackKeyword": "03 / DAANGN NODE"
+      },
+      "overview": {
+        "background": "디지털 기반 하이퍼로컬 플랫폼의 연결 경험을 마포구 망원동 골목과 한강공원을 잇는 물리적 공간 노드(Node)로 확장한 프로젝트입니다.",
+        "challenge": "도시 골목의 유휴 공간마다 크기가 다른 상황을 6×6m 기본 모듈과 2×2 확장 클러스터 조합으로 유연하게 대응하고, 브랜드 정체성을 과하지 않은 건축 물성으로 번역해야 했습니다.",
+        "concept": "S(작은 접점) · M(느슨한 동시 활동) · L(동네 마당)으로 스케일링되는 12종 파빌리온 매트릭스와 재생 테라조·우드·폴리카보네이트 물성 조화.",
+        "targetOrSiteInfo": "서울특별시 마포구 망원동 일대 (S·M·L 모듈러 시스템)",
+        "toolsUsed": [
+          "AutoCAD",
+          "Rhino",
+          "SketchUp",
+          "Illustrator"
+        ]
+      },
+      "curatedItems": [],
+      "outcomes": {
+        "summary": "S·M·L 12종 파빌리온 아이소메트릭 시스템, 테라조 스텐실 물성 보드 및 19매 프레젠테이션 완성"
+      },
+      "processSteps": [
+        {
+          "stepOrder": 1,
+          "phaseTitle": "01 · 망원동 대지 맥락 & 보행 결절점 도출",
+          "stage": "stage1",
+          "status": "ready",
+          "description": "망원시장의 생활권, 저층 주거지 골목, 한강공원을 잇는 체류 빈틈을 분석했습니다.",
+          "media": [
+            {
+              "type": "diagram",
+              "url": "./assets/works/daangn-node/site-context.png",
+              "caption": "망원동 대지 맥락 및 동선 연결"
+            }
+          ]
+        },
+        {
+          "stepOrder": 2,
+          "phaseTitle": "02 · 12유닛 모듈러 매트릭스 & 테라조 물성 실험",
+          "stage": "stage1",
+          "status": "ready",
+          "description": "단독 쉘터부터 도서관형 M-티어, 원형 광장형 L-티어까지 모듈 조합과 오렌지 테라조·오크 마감재를 구축했습니다.",
+          "media": [
+            {
+              "type": "diagram",
+              "url": "./assets/works/daangn-node/cover-axon-matrix.png",
+              "caption": "S·M·L 12개 파빌리온 아이소메트릭 시스템"
+            }
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "id": "dn-gal-01",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "12개 모듈러 파빌리온 아이소메트릭 매트릭스",
+          "caption": "Welcome Desk부터 Assembly L까지 12종 유닛 시스템",
+          "url": "./assets/works/daangn-node/cover-axon-matrix.png",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "dn-gal-02",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "망원동 사이트 컨텍스트 분석",
+          "caption": "망원역 — 망원시장 — 저층 주거지 — 한강공원 생활 동선",
+          "url": "./assets/works/daangn-node/site-context.png",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "dn-gal-03",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "M-Tier 인터랙션 장치 & 동선 시선",
+          "caption": "마주 보지 않아도 같은 취향을 공유하는 완만한 곡선 테이블",
+          "url": "./assets/works/daangn-node/module-m-interaction.png",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "dn-gal-04",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "L-Tier 동네 마당 & 클러스터 확장",
+          "caption": "작은 전시·공연·나눔 장터로 가변되는 클러스터 플랫폼",
+          "url": "./assets/works/daangn-node/module-l-community.png",
+          "aspectRatio": "16:9"
+        },
+        {
+          "id": "dn-gal-05",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "오렌지 테라조(Terrazzo) 물성 스터디",
+          "caption": "브랜드 시그니처 컬러를 골재로 변환한 테라조 텍스처",
+          "url": "./assets/works/daangn-node/material-terrazzo.png",
+          "aspectRatio": "1:1"
+        },
+        {
+          "id": "dn-gal-06",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "모바일에서 공간 플랫폼으로 (Civic Branding)",
+          "caption": "지역 수요에 맞게 확장·배치되는 생활권 네트워크 제안",
+          "url": "./assets/works/daangn-node/civic-platform.png",
+          "aspectRatio": "16:9"
+        }
+      ],
+      "embeddedDeliverables": {
+        "documents": [],
+        "sketchDiagrams": [
+          {
+            "id": "dn-d1",
+            "title": "Module Plan & Detail 01",
+            "pngPath": "./assets/drawings/daangn-plan-1.jpg",
+            "requiresLightPaperMat": true
+          },
+          {
+            "id": "dn-d2",
+            "title": "Module Plan & Detail 02",
+            "pngPath": "./assets/drawings/daangn-plan-2.jpg",
+            "requiresLightPaperMat": true
+          },
+          {
+            "id": "dn-d3",
+            "title": "Module Plan & Detail 03",
+            "pngPath": "./assets/drawings/daangn-plan-3.jpg",
+            "requiresLightPaperMat": true
+          }
+        ]
+      },
+      "caseStudies": [],
+      "retrospective": {
+        "takeaways": "가상 플랫폼의 사용자 경험을 물리적 모듈러 구조와 촉각적 자재 팔레트로 번역하며 스케일 확장성을 설계했습니다."
+      },
+      "prepStatus": {
+        "stage1Ready": "ready",
+        "stage2Ready": "ready",
+        "textReady": "ready"
+      }
+    },
+    {
+      "id": "project-04",
+      "indexNumber": "04",
+      "slug": "sangdaewon-senior-interior",
+      "order": 4,
+      "isFeatured": true,
+      "isPublished": true,
+      "slotState": "in_progress",
+      "isPlaceholderSlot": false,
+      "dataStage": "stage1_in_progress",
+      "monoSpecLine": "04 / IN PROGRESS · AUTOCAD · RHINO · SKETCHUP · ENSCAPE · V-RAY",
+      "elementTag": "04 LIVING LAB",
+      "sourceOrigin": "00_shared/diagrams/*.svg + Figma 1130 Before 실사 6종 (./assets/sangdaewon/)",
+      "intakeSlot": {
+        "folderExpected": "After 현장 사진 · 최신 Google Sheets 발주표 대기",
+        "figmaUrl": "1130 Before 현장 사진 6장 및 주거 맥락 선반영 완료",
+        "googleSheetsUrl": "최신 Google Sheets 구매 가구 링크 수령 대기",
+        "notes": "비식별 유지(상대원3동 어르신) / 팀원 역할 분담 미포함 / 81세 남성·7kg 반려견·1.5룸 반지하·안방(50%)·현관(50%) 고도 상승"
+      },
+      "scaleNote": "SECTION 1:20",
+      "title": "상대원3동 어르신 댁 인테리어 개선",
+      "subtitle": "생활의 고도를 높여드리고, 인테리어의 미감을 더하다 (안방 · 현관 5:5 집중)",
+      "oneLiner": "81세 남성(작년 위암 수술·척추/심장 질환) 어르신과 7kg 반려견이 지내는 1.5룸 반지하 안방·현관을 5:5 균형으로 개선해, 좌식 생활의 고도를 높이고 반지하 바닥 기울기 등 현장 제약을 해결하는 P-학기제 작업",
+      "categoryId": "p-semester",
+      "tags": [
+        "진행중",
+        "안방·현관 5:5",
+        "고도상승",
+        "반려견공존"
+      ],
+      "period": {
+        "startDate": "2026-09",
+        "endDate": "2026-12"
+      },
+      "clientOrContext": "가천대학교 실내건축학과 P-학기제 리빙 랩 (Team 3 · 진행 중)",
+      "collaboration": {
+        "projectType": "team",
+        "hideRoleDivision": true,
+        "teamSize": null,
+        "myRole": "안방 · 현관 5:5 공간 설계 · 2D 도면 · 3D 시각화",
+        "myResponsibilities": [
+          "1.5룸 반지하 실측 기반 폐기 물품 정리 → 수납 물량 확정 및 바닥 기울기(수평 불량) 보정 설계",
+          "안방(좌식→입식·눈높이 TV)과 현관문 인근(단차 경사·착화 벤치·벽부 안전바) 5:5 균형 집중 설계",
+          "AutoCAD·Rhino 기반 2D 도면, 순수 흑백 벡터 선화 4종(SVG) 및 Before 실사 진단 아카이브 구성"
+        ],
+        "crossTrackSyncNote": "어르신 성함 비식별 유지 / 팀원 역할 분담 표 제외 / Before 현장 실사 4컷 + 흑백 선화 4종 선반영 (최신 가구 단가·After 사진 대기)"
+      },
+      "coverMedia": {
+        "thumbnailUrl": "./assets/works/sangdaewon/cover_concept.png",
+        "alt": "바닥에서 의자로 삶의 고도를 높인 상대원3동 주거 공간 개선 컨셉 아트워크",
+        "aspectRatio": "4:3",
+        "fallbackKeyword": "04 / SANGDAEWON",
+        "requiresLightPaperMat": false
+      },
+      "overview": {
+        "background": "경기도 성남시 상대원3동의 1.5룸 반지하 주택에서 작년 위암 수술 이력과 척추·심장 질환을 안고 7kg 반려견과 함께 지내시는 81세 어르신(자택 거주·반려견 산책·복지관/병원 동선)의 일상 안전과 주거 품격을 높이기 위한 프로젝트입니다.",
+        "challenge": "Before 현장 조사 결과 현관 앞 낮은 플라스틱 스툴·스티로폼 적재·바닥 좌식 밥상·낮은 TV 콘솔·창가 저상 잠자리로 허리 굴곡이 반복되었으며, 반지하 특유의 바닥 기울기(수평 불량)와 과밀 수납 해소(불필요 물품 비우기)가 선행 과제로 확인되었습니다.",
+        "concept": "Step 1 폐기 물품 정리를 통해 실제 수납 물량을 확정하고, 높이조절·수평 보정으로 반지하 바닥 기울기를 극복한 뒤, 안방과 현관을 5:5 균형으로 입식·허리 높이 기준선(+420~1,050mm 목표 기준치)으로 끌어올립니다.",
+        "targetOrSiteInfo": "성남시 상대원3동 1.5룸 반지하 (안방 · 현관문 인근 5:5 집중)",
+        "toolsUsed": [
+          "AutoCAD",
+          "Rhino",
+          "SketchUp",
+          "Enscape",
+          "V-Ray"
+        ]
+      },
+      "curatedItems": [
+        {
+          "id": "sd-item-slot",
+          "name": "[Stage 2 대기] 최신 Google Sheets 구매 가구 목록 연동 슬롯",
+          "category": "입식 식탁 · 소파 · 리프트업 수납 · 현관 벤치 신발장",
+          "targetSpace": "안방 · 현관문 인근 (반지하 수평 조절 적용)",
+          "dimensions": "고도 상승 치수(H cm) 확정 시 반영",
+          "priceOrBudget": "최신 Google Sheets 단가표 수령 후 연동",
+          "rationale": "바닥 기울기(수평 불량)를 보정하는 높이조절 발과 좌식/숙임을 없애는 입식·허리 높이 가구 규격을 최신 시트 수령 즉시 연결합니다."
+        }
+      ],
+      "outcomes": {
+        "summary": "Stage 1 완료: Before 현장 실사 사진(`01_entrance_low_stool`, `06_low_bed_dog` 등) + 순수 흑백 벡터 도면 4종(`SVG`) 구축 완료 — 최신 Google Sheets 가구표·2D/3D·시공 After 촬영본 순차 연결 예정"
+      },
+      "processSteps": [
+        {
+          "stepOrder": 1,
+          "phaseTitle": "Stage 1 · Before 현장 실사 진단 + 흑백 벡터 선화 4종",
+          "stage": "stage1",
+          "status": "in_progress",
+          "description": "1130 Before 현장 실사(현관 파란 스툴·스티로폼·낮은 밥상·TV 콘솔·반지하 저상 잠자리와 7kg 반려견)로 과밀 수납·좌식 굴곡·바닥 기울기를 진단하고, 안방(착좌 +420~450·식탁 +720~750·TV +1,050mm)과 현관(착화 벤치 +420~450·안전바 +800~850mm·반려견 매트) 고도 상승 선화를 구성했습니다. (* 인체공학 목표 기준치)",
+          "media": [
+            {
+              "type": "site_photo",
+              "url": "./assets/sangdaewon/01_entrance_low_stool.png",
+              "caption": "Before 현장 실사 01 — 현관 단차 앞 파란 플라스틱 스툴·스티로폼·이동식 카트"
+            },
+            {
+              "type": "site_photo",
+              "url": "./assets/sangdaewon/06_low_bed_dog.png",
+              "caption": "Before 현장 실사 02 — 반지하 안방 저상 잠자리와 7kg 반려견 공존 생활"
+            },
+            {
+              "type": "sketch_diagram",
+              "url": "./assets/diagrams/lifestyle_comparison_sketch.svg",
+              "caption": "Vector SVG — Before ↔ After 생활 고도(FL·SEAT·WAIST·EYE) 보조선 비교"
+            }
+          ]
+        },
+        {
+          "stepOrder": 2,
+          "phaseTitle": "Stage 2 · 폐기 정리 · 바닥 수평 보정 · After 실사 & 가구 시트 연동",
+          "stage": "stage2",
+          "status": "planned",
+          "description": "Step 1 폐기 물품 정리 및 수평 조절 가구 세팅 후 최신 Google Sheets 구매 가구 목록, AutoCAD/Rhino 2D 평면, SketchUp/Enscape/V-Ray 3D 렌더 및 After 현장 사진·영상·12장 PPT가 연결됩니다.",
+          "media": []
+        }
+      ],
+      "gallery": [
+        {
+          "id": "sd-gal-ba",
+          "mediaType": "before_after",
+          "stage": "stage1",
+          "title": "Before ↔ After 어르신·반려견 생활 고도 상승 흑백 선화 비교",
+          "caption": "슬라이더를 움직여 바닥 좌식/숙임(Before)에서 입식 식탁·눈높이 시선·깔끔한 공간(After)으로의 변화를 비교해 보세요.",
+          "url": "./assets/diagrams/lifestyle_comparison_sketch.svg",
+          "beforeUrl": "./assets/diagrams/lifestyle_before_sketch.svg",
+          "afterUrl": "./assets/diagrams/lifestyle_after_sketch.svg",
+          "aspectRatio": "16:10",
+          "requiresLightPaperMat": true
+        },
+        {
+          "id": "sd-gal-photo-01",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Before 현장 사진 01 — 현관 앞 파란 스툴 · 스티로폼 · 카트 동선",
+          "caption": "현관 단차 앞 불안정한 낮은 플라스틱 스툴과 바닥 적재 물품으로 균형·수납 개선이 필요한 현장 실사",
+          "url": "./assets/sangdaewon/01_entrance_low_stool.png",
+          "aspectRatio": "3:4"
+        },
+        {
+          "id": "sd-gal-photo-06",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Before 현장 사진 02 — 안방 저상형 잠자리 · 7kg 반려견 동거",
+          "caption": "1.5룸 반지하 안방에서 7kg 반려견과 함께 지내는 저상 침구 및 벽면 테이프 마감 개선 전 실사",
+          "url": "./assets/sangdaewon/06_low_bed_dog.png",
+          "aspectRatio": "4:3"
+        },
+        {
+          "id": "sd-gal-photo-04",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Before 현장 사진 03 — 바닥 좌식 밥상 · 낮은 생활 물품 적재",
+          "caption": "위암 수술·척추/심장 질환 어르신이 바닥에 앉아 식사하고 허리를 깊이 숙여야 했던 좌식 환경 실사",
+          "url": "./assets/sangdaewon/04_floor_table.png",
+          "aspectRatio": "4:3"
+        },
+        {
+          "id": "sd-gal-photo-03",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Before 현장 사진 04 — 낮은 바닥 TV 콘솔 · 반려견 사료 동선",
+          "caption": "눈높이 아래로 내려앉은 TV 시선과 바닥 사료 그릇 주변 수납 정리가 필요한 현장 실사",
+          "url": "./assets/sangdaewon/03_tv_stand.png",
+          "aspectRatio": "4:3"
+        },
+        {
+          "id": "sd-gal-entrance",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Sketch 04 — 현관문 인근 집중 개선 Before / After 선화 (SVG)",
+          "caption": "한 발 서기 위험 동선 → 착화 벤치(+420~450mm)·우드 안전바(+800~850mm)·허리 높이 선반·반려견 안전 매트 (* 목표 기준치)",
+          "url": "./assets/diagrams/entrance_detail_sketch.svg",
+          "aspectRatio": "16:10",
+          "requiresLightPaperMat": true
+        },
+        {
+          "id": "sd-gal-comp",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Sketch 03 — Before / After 생활 고도(FL·SEAT·WAIST·EYE) 비교 선화 (SVG)",
+          "caption": "바닥(FL) 중심 좌식·허리 숙임에서 착좌(SEAT)·허리(WAIST)·눈높이(EYE) 기준선으로 올라선 일상 장면 (* 목표 기준치)",
+          "url": "./assets/diagrams/lifestyle_comparison_sketch.svg",
+          "aspectRatio": "16:10",
+          "requiresLightPaperMat": true
+        },
+        {
+          "id": "sd-gal-before",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Sketch 01 — Before 바닥 중심 식사·낮은 수납 숙임 진단 선화 (SVG)",
+          "caption": "좌식 식사와 낮은 하부장 반복 굴곡으로 척추·심장 부담이 누적되는 개선 전 일상 모습",
+          "url": "./assets/diagrams/lifestyle_before_sketch.svg",
+          "aspectRatio": "16:10",
+          "requiresLightPaperMat": true
+        },
+        {
+          "id": "sd-gal-after",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "Sketch 02 — After 입식 식탁·정돈된 수납·반려견 안락 존 선화 (SVG)",
+          "caption": "입식 테이블(+720~750mm)·선반형 오픈 수납·눈높이 TV·반려견 쿠션이 조화된 개선 후 안방",
+          "url": "./assets/diagrams/lifestyle_after_sketch.svg",
+          "aspectRatio": "16:10",
+          "requiresLightPaperMat": true
+        }
+      ],
+      "embeddedDeliverables": {
+        "sketchDiagrams": [],
+        "video": {
+          "status": "in_progress",
+          "title": "상대원3동 디자이너형 무내레이션 영상 (로파이 BGM · 스케치 모션 · 자막)",
+          "filePath": "",
+          "embedUrl": "",
+          "posterUrl": "./assets/diagrams/lifestyle_comparison_sketch.png",
+          "captionsPath": "",
+          "statusNote": "Stage 2: 로파이 BGM 선곡 및 Before/After 사진 수령 후 MP4 + WebVTT(.vtt) 자막 연동"
+        },
+        "presentation": {
+          "status": "in_progress",
+          "title": "상대원3동 12장 최종 발표 PPT/PDF (warm_care_living)",
+          "pdfPath": "",
+          "pptxPath": "",
+          "viewerUrl": "",
+          "previewImageUrls": [],
+          "statusNote": "Stage 2: Figma 기획서 및 Google Sheets 구매 가구 반영 후 최종 PDF/PPTX 연결"
+        },
+        "documents": [
+          {
+            "label": "Stage 1: Before 현장 사진 6장 (Figma 1130 추출 반영)",
+            "docType": "figma",
+            "pathOrUrl": ""
+          },
+          {
+            "label": "Stage 2: 최신 구매 가구 Google Sheets 링크 수령 대기",
+            "docType": "google_sheets",
+            "pathOrUrl": ""
+          }
+        ]
+      },
+      "caseStudies": [
+        {
+          "id": "sd-cs-01",
+          "title": "좌식·숙임 생활에서 입식·눈높이 고도로의 전환",
+          "problem": "81세(위암 수술·척추/심장 질환) 어르신이 바닥 식사·낮은 TV·낮은 수납으로 반복적인 허리 굽힘과 순환 부담을 겪음",
+          "solution": "폐기 물품 정리 후 안방 내 입식 식탁·인체공학 의자·슬림 TV 콘솔·허리 높이 수납으로 생활 기준선을 전반적으로 상향",
+          "result": "직립 척추와 수평 시선을 확보하면서도 7kg 반려견 동선 여백과 정갈한 홈스타일링 미감 유지"
+        },
+        {
+          "id": "sd-cs-02",
+          "title": "1.5룸 반지하 바닥 기울기(수평 불량) 보정 설계",
+          "problem": "반지하 주택 특유의 바닥 기울기로 가구 기울어짐·문틀 간섭 및 현관 단차 앞 불안정한 착화 동선 발생",
+          "solution": "높이조절·수평 조절 글라이더 검토 및 현관 착화 벤치(+420~450mm)·벽부 안전바(+800~850mm) 배치로 안정화",
+          "result": "현장 물리적 제약 극복 및 어르신 자택·산책·병원 외출 동선의 안전성 확보"
+        }
+      ],
+      "retrospective": {
+        "takeaways": "고령자 주거 개선을 단순 복지 설비 나열이 아닌, 거주자의 신체 조건과 반려견과의 일상을 존중하는 미학적 인테리어 설계로 풀어가는 과정을 기록 중입니다.",
+        "improvements": "실제 현장 Before/After 사진 및 Enscape/V-Ray 3D 렌더 수령 후 업데이트 예정"
+      },
+      "prepStatus": {
+        "stage1Ready": "in_progress",
+        "stage2Ready": "planned",
+        "textReady": "in_progress"
+      }
+    },
+    {
+      "id": "project-05",
+      "indexNumber": "05",
+      "slug": "archive-slot-05",
+      "order": 5,
+      "isFeatured": false,
+      "isPublished": true,
+      "slotState": "forthcoming",
+      "isPlaceholderSlot": true,
+      "dataStage": "forthcoming",
+      "monoSpecLine": "05 / FORTHCOMING · EXPANDABLE ARCHIVE SLOT",
+      "elementTag": "05 SLOT",
+      "title": "ARCHIVE SLOT 05 — FORTHCOMING",
+      "subtitle": "향후 추가 작업물 수록 예정",
+      "oneLiner": "가천대학교 추가 공간·전시 설계작 또는 시각·브랜딩·UX 작업물을 유연하게 편입할 수 있는 예비 아카이브 슬롯입니다.",
+      "categoryId": "visual-editorial",
+      "tags": [
+        "FORTHCOMING",
+        "OPEN SLOT"
+      ],
+      "period": {
+        "startDate": "TBD",
+        "endDate": "TBD"
+      },
+      "clientOrContext": "예비 아카이브 슬롯",
+      "collaboration": {
+        "projectType": "placeholder",
+        "hideRoleDivision": true,
+        "teamSize": null,
+        "myRole": "To Be Added",
+        "myResponsibilities": []
+      },
+      "coverMedia": {
+        "thumbnailUrl": "./assets/works/forthcoming-05.svg",
+        "alt": "예비 아카이브 슬롯 05 건축 도면 플레이트",
+        "aspectRatio": "16:10",
+        "fallbackKeyword": "05 / FORTHCOMING"
+      },
+      "overview": {
+        "background": "새 작업물 JSON 항목과 이미지 폴더만 추가하면 코드 수정 없이 즉시 모노그래프 아카이브에 편입됩니다.",
+        "challenge": "",
+        "concept": "",
+        "toolsUsed": []
+      },
+      "curatedItems": [],
+      "processSteps": [],
+      "gallery": [
+        {
+          "id": "slot-05-img",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "ARCHIVE SLOT 05 — FORTHCOMING",
+          "caption": "추가 작업물 수록 예정 슬롯",
+          "url": "./assets/works/forthcoming-05.svg",
+          "aspectRatio": "16:10"
+        }
+      ],
+      "embeddedDeliverables": {
+        "documents": []
+      },
+      "caseStudies": [],
+      "retrospective": {},
+      "prepStatus": {
+        "stage1Ready": "pending",
+        "stage2Ready": "planned",
+        "textReady": "pending"
+      }
+    },
+    {
+      "id": "project-06",
+      "indexNumber": "06",
+      "slug": "archive-slot-06",
+      "order": 6,
+      "isFeatured": false,
+      "isPublished": true,
+      "slotState": "forthcoming",
+      "isPlaceholderSlot": true,
+      "dataStage": "forthcoming",
+      "monoSpecLine": "06 / FORTHCOMING · EXPANDABLE ARCHIVE SLOT",
+      "elementTag": "06 SLOT",
+      "title": "ARCHIVE SLOT 06 — FORTHCOMING",
+      "subtitle": "향후 추가 작업물 수록 예정",
+      "oneLiner": "새로운 공간·전시·도면 작업이 완성되면 자유로운 카테고리로 즉시 추가할 수 있는 예비 아카이브 슬롯입니다.",
+      "categoryId": "spatial-architecture",
+      "tags": [
+        "FORTHCOMING",
+        "OPEN SLOT"
+      ],
+      "period": {
+        "startDate": "TBD",
+        "endDate": "TBD"
+      },
+      "clientOrContext": "예비 아카이브 슬롯",
+      "collaboration": {
+        "projectType": "placeholder",
+        "hideRoleDivision": true,
+        "teamSize": null,
+        "myRole": "To Be Added",
+        "myResponsibilities": []
+      },
+      "coverMedia": {
+        "thumbnailUrl": "./assets/works/forthcoming-06.svg",
+        "alt": "예비 아카이브 슬롯 06 건축 도면 플레이트",
+        "aspectRatio": "16:10",
+        "fallbackKeyword": "06 / FORTHCOMING"
+      },
+      "overview": {
+        "background": "새 작업물 JSON 항목과 이미지 폴더만 추가하면 코드 수정 없이 즉시 모노그래프 아카이브에 편입됩니다.",
+        "challenge": "",
+        "concept": "",
+        "toolsUsed": []
+      },
+      "curatedItems": [],
+      "processSteps": [],
+      "gallery": [
+        {
+          "id": "slot-06-img",
+          "mediaType": "image",
+          "stage": "stage1",
+          "title": "ARCHIVE SLOT 06 — FORTHCOMING",
+          "caption": "추가 작업물 수록 예정 슬롯",
+          "url": "./assets/works/forthcoming-06.svg",
+          "aspectRatio": "16:10"
+        }
+      ],
+      "embeddedDeliverables": {
+        "documents": []
+      },
+      "caseStudies": [],
+      "retrospective": {},
+      "prepStatus": {
+        "stage1Ready": "pending",
+        "stage2Ready": "planned",
+        "textReady": "pending"
+      }
+    }
+  ]
+}

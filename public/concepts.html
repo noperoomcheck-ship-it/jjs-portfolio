@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Concept Switcher Hub · Jinseok Jeong</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #111111;
+        --muted: rgba(17, 17, 17, 0.48);
+        --line: rgba(17, 17, 17, 0.1);
+        --cobalt: #0052ff;
+        --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        overflow: hidden;
+      }
+
+      .hub-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        width: 100%;
+      }
+
+      .hub-topbar {
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 clamp(14px, 2.5vw, 28px);
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hub-back,
+      .hub-ext {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.18s ease;
+      }
+
+      .hub-back:hover,
+      .hub-ext:hover {
+        color: var(--cobalt);
+      }
+
+      .hub-tabs {
+        display: flex;
+        align-items: stretch;
+        gap: clamp(12px, 2.2vw, 28px);
+        height: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .hub-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hub-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 100%;
+        padding: 0 2px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .hub-tab-code {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        opacity: 0.7;
+      }
+
+      .hub-tab:hover {
+        color: var(--cobalt);
+      }
+
+      .hub-tab.is-active {
+        color: var(--cobalt);
+        font-weight: 600;
+        box-shadow: inset 0 -2px 0 var(--cobalt);
+      }
+
+      .hub-frame {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: var(--bg);
+      }
+
+      @media (max-width: 640px) {
+        .hub-ext {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hub-shell">
+      <header class="hub-topbar">
+        <a class="hub-back" href="/">&larr; Live Portfolio</a>
+
+        <nav class="hub-tabs" aria-label="Portfolio Concept Switcher">
+          <button
+            type="button"
+            class="hub-tab is-active"
+            data-key="a"
+            data-src="./concept-a.html"
+          >
+            <span class="hub-tab-code">01</span>
+            <span>Monograph</span>
+          </button>
+          <button
+            type="button"
+            class="hub-tab"
+            data-key="b"
+            data-src="./concept-b.html"
+          >
+            <span class="hub-tab-code">02</span>
+            <span>Drafting Table</span>
+          </button>
+          <button
+            type="button"
+            class="hub-tab"
+            data-key="c"
+            data-src="./concept-c.html"
+          >
+            <span class="hub-tab-code">03</span>
+            <span>Dark Atelier</span>
+          </button>
+          <button
+            type="button"
+            class="hub-tab"
+            data-key="lab"
+            data-src="./prototypes.html"
+          >
+            <span class="hub-tab-code">04</span>
+            <span>Prototypes</span>
+          </button>
+        </nav>
+
+        <a
+          id="hub-external"
+          class="hub-ext"
+          href="./concept-a.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open &nearr;
+        </a>
+      </header>
+
+      <iframe
+        id="hub-frame"
+        class="hub-frame"
+        src="./concept-a.html"
+        title="Portfolio Concept Preview"
+      ></iframe>
+    </div>
+
+    <script>
+      (() => {
+        const tabs = Array.from(document.querySelectorAll('.hub-tab'));
+        const frame = document.getElementById('hub-frame');
+        const extLink = document.getElementById('hub-external');
+
+        const activate = (key, pushHash = true) => {
+          const target = tabs.find((t) => t.dataset.key === key) || tabs[0];
+          if (!target) return;
+          const src = target.dataset.src || './concept-a.html';
+
+          tabs.forEach((t) => t.classList.toggle('is-active', t === target));
+          if (frame.getAttribute('src') !== src) {
+            frame.setAttribute('src', src);
+          }
+          if (extLink) {
+            extLink.setAttribute('href', src);
+          }
+          if (pushHash && window.location.hash !== '#' + target.dataset.key) {
+            history.replaceState(null, '', '#' + target.dataset.key);
+          }
+        };
+
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            activate(tab.dataset.key || 'a', true);
+          });
+        });
+
+        const initialKey = window.location.hash.replace('#', '').trim();
+        if (initialKey) {
+          activate(initialKey, false);
+        }
+      })();
+    </script>
+  </body>
+</html>

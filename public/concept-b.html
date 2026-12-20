@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Concept B — Infinite Drafting Table OS | Jinseok Jung</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #111111;
+        --muted: #666666;
+        --hairline: rgba(17, 17, 17, 0.12);
+        --cobalt: #0052ff;
+        --cobalt-soft: rgba(0, 82, 255, 0.08);
+        --font-sans: 'Pretendard', 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        pointer-events: none;
+      }
+
+      .brand {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.88);
+        padding: 6px 10px;
+        border: 1px solid var(--hairline);
+        pointer-events: auto;
+      }
+
+      .concept-badge {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        color: var(--cobalt);
+        background: rgba(255, 255, 255, 0.92);
+        padding: 6px 10px;
+        border: 1px solid var(--hairline);
+        pointer-events: auto;
+      }
+
+      .drafting-viewport {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        cursor: grab;
+        background-color: var(--bg);
+        background-image: radial-gradient(rgba(17, 17, 17, 0.11) 1px, transparent 1px);
+        background-size: 28px 28px;
+        touch-action: none;
+        user-select: none;
+      }
+
+      .drafting-viewport.is-dragging {
+        cursor: grabbing;
+      }
+
+      .drafting-board {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2200px;
+        height: 1450px;
+        transform-origin: 0 0;
+        will-change: transform;
+      }
+
+      .drawing-node {
+        position: absolute;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+        cursor: pointer;
+        color: var(--ink);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .drawing-node:focus-visible {
+        outline: 1px solid var(--cobalt);
+        outline-offset: 8px;
+      }
+
+      .drawing-node img {
+        display: block;
+        width: 100%;
+        height: auto;
+        mix-blend-mode: multiply;
+        background: transparent;
+        border: none;
+        pointer-events: none;
+        transition: opacity 0.24s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .drawing-node:hover img,
+      .drawing-node.is-selected img {
+        transform: scale(1.015);
+      }
+
+      .drawing-caption {
+        margin-top: 10px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        opacity: 0.48;
+        transition: opacity 0.2s ease, color 0.2s ease;
+      }
+
+      .drawing-node:hover .drawing-caption,
+      .drawing-node:focus-visible .drawing-caption,
+      .drawing-node.is-selected .drawing-caption {
+        opacity: 1;
+        color: var(--cobalt);
+      }
+
+      .drawing-num {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+
+      .drawing-title {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      /* Side Inspection Drawer */
+      .inspect-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(460px, 100vw);
+        background: #ffffff;
+        border-left: 1px solid var(--hairline);
+        z-index: 40;
+        transform: translateX(100%);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .inspect-drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--hairline);
+        position: sticky;
+        top: 0;
+        background: #ffffff;
+        z-index: 2;
+      }
+
+      .drawer-index {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--cobalt);
+        letter-spacing: 0.08em;
+      }
+
+      .drawer-close {
+        appearance: none;
+        background: transparent;
+        border: 1px solid var(--hairline);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+
+      .drawer-close:hover {
+        border-color: var(--cobalt);
+        color: var(--cobalt);
+      }
+
+      .drawer-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        flex: 1;
+      }
+
+      .drawer-title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+      }
+
+      .drawer-spec {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.03em;
+      }
+
+      .drawer-media-label {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .drawer-render {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+        background: #f5f5f5;
+      }
+
+      .drawer-drawing-thumb {
+        width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+        display: block;
+        mix-blend-mode: multiply;
+        padding: 12px;
+        border: 1px solid var(--hairline);
+      }
+
+      .drawer-desc {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+        color: #2b2b2b;
+      }
+
+      .drawer-foot {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 24px;
+        border-top: 1px solid var(--hairline);
+        background: #ffffff;
+      }
+
+      .drawer-nav-btn {
+        appearance: none;
+        background: transparent;
+        border: none;
+        padding: 6px 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .drawer-nav-btn:hover {
+        color: var(--cobalt);
+      }
+
+      /* Bottom Floating Pill Dock */
+      .pill-dock {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 6px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--hairline);
+        border-radius: 999px;
+        max-width: calc(100vw - 24px);
+        overflow-x: auto;
+      }
+
+      .dock-btn {
+        appearance: none;
+        background: transparent;
+        border: none;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ink);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .dock-btn:hover {
+        color: var(--cobalt);
+        background: var(--cobalt-soft);
+      }
+
+      .dock-btn.is-active {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .dock-sep {
+        width: 1px;
+        height: 16px;
+        background: var(--hairline);
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="brand">Jinseok Jung — Drafting Table OS</div>
+      <div class="concept-badge">CONCEPT B · DRAG TO PAN · CLICK TO INSPECT</div>
+    </header>
+
+    <main id="viewport" class="drafting-viewport" aria-label="Infinite Drafting Table">
+      <div id="board" class="drafting-board"></div>
+    </main>
+
+    <aside id="drawer" class="inspect-drawer" aria-label="Project Inspection Drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <span id="drawerIndex" class="drawer-index">PLATE 01</span>
+        <button id="drawerClose" type="button" class="drawer-close">ESC / CLOSE</button>
+      </div>
+      <div class="drawer-body">
+        <div>
+          <h2 id="drawerTitle" class="drawer-title"></h2>
+          <div id="drawerSpec" class="drawer-spec"></div>
+        </div>
+        <div>
+          <div class="drawer-media-label">Completed Space / Output</div>
+          <img id="drawerRender" class="drawer-render" src="" alt="" />
+        </div>
+        <p id="drawerDesc" class="drawer-desc"></p>
+        <div>
+          <div class="drawer-media-label">Drafting Plate</div>
+          <img id="drawerDrawing" class="drawer-drawing-thumb" src="" alt="" />
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button id="drawerPrev" type="button" class="drawer-nav-btn">← PREV PLATE</button>
+        <button id="drawerNext" type="button" class="drawer-nav-btn">NEXT PLATE →</button>
+      </div>
+    </aside>
+
+    <nav id="dock" class="pill-dock" aria-label="Drafting Table Controls"></nav>
+
+    <script>
+      const PLATES = [
+        {
+          id: 'flaneur',
+          num: '01',
+          shortLabel: '01 Flâneur',
+          title: '플라뇌르 (Flâneur — 1F Plan)',
+          spec: 'INTERIOR / RENOVATION · HOEHYEON-DONG · 2025',
+          drawing: './assets/drawings/flaneur-1f-plan.svg',
+          render: './assets/works/flaneur/cover-1f-gallery.jpg',
+          desc: '남산 경사지 골목의 흐름을 1층 바이닐 전시장과 중정 동선으로 끌어들인 리노베이션 평면. 보이드와 스틸 난간을 통해 2층 메자닌 카페와 수직적으로 호흡합니다.',
+          x: 160,
+          y: 130,
+          w: 440,
+        },
+        {
+          id: 'memorial',
+          num: '02',
+          shortLabel: '02 0416 memorial',
+          title: '0416 memorial — 자유로운 추모의 공간',
+          spec: 'SPATIAL ARCHITECTURE · SITE CONTEXT · 2025',
+          drawing: './assets/works/flaneur/site-nolli-map.jpg',
+          render: './assets/works/memorial-hall/main-space-pinup.jpg',
+          desc: '거친 콘크리트 매스 사이로 호수의 수평선이 열리고, 수면 위에 놓인 304개의 빈 의자가 각자의 거리와 속도로 머무는 조용한 여운을 건넵니다.',
+          x: 740,
+          y: 250,
+          w: 410,
+        },
+        {
+          id: 'daangn',
+          num: '03',
+          shortLabel: '03 Daangn Node',
+          title: '당근 노드 (Daangn Node — 12 Modular Matrix)',
+          spec: 'MODULAR PAVILION · MANGWON-DONG · 2025',
+          drawing: './assets/works/daangn-node/cover-axon-matrix.png',
+          render: './assets/works/daangn-node/cover-axon-matrix.png',
+          desc: '동네 기반 하이퍼로컬 플랫폼을 물리적 파빌리온 네트워크로 번역한 12개 모듈러 아이소메트릭 매트릭스. S/M/L 티어의 가변 조합으로 골목의 거점을 형성합니다.',
+          x: 1290,
+          y: 110,
+          w: 470,
+        },
+        {
+          id: 'sangdaewon',
+          num: '04',
+          shortLabel: '04 Sangdaewon',
+          title: '상대원3동 어르신 댁 생활 고도 개선',
+          spec: 'LIVING LAB · P-SEMESTER · 2026',
+          drawing: './assets/diagrams/lifestyle_comparison_sketch.svg',
+          render: './assets/diagrams/lifestyle_comparison_sketch.svg',
+          desc: '바닥 좌식 생활에서 입식(FL → SEAT → WAIST → EYE)으로 생활 고도를 끌어올려 무릎·허리 부담을 줄이고, 7kg 반려견과의 안전한 공존 동선을 설계한 리빙랩 프로젝트입니다.',
+          x: 340,
+          y: 660,
+          w: 500,
+        },
+        {
+          id: 'entrance',
+          num: '05',
+          shortLabel: '05 Entrance Detail',
+          title: '현관문 인근 착화 벤치 · 안전바 디테일',
+          spec: 'DETAIL STUDY · UNIVERSAL DESIGN · 2026',
+          drawing: './assets/diagrams/entrance_detail_sketch.svg',
+          render: './assets/diagrams/entrance_detail_sketch.svg',
+          desc: '불안정한 파란 스툴과 적치물을 제거하고, 벽체 고정형 착화 벤치·수직 안전바·반려견 전용 매트를 통합 배치한 현관 디테일 단면 스케치입니다.',
+          x: 1020,
+          y: 720,
+          w: 440,
+        },
+      ];
+
+      const viewport = document.getElementById('viewport');
+      const board = document.getElementById('board');
+      const drawer = document.getElementById('drawer');
+      const dock = document.getElementById('dock');
+
+      const drawerIndex = document.getElementById('drawerIndex');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerSpec = document.getElementById('drawerSpec');
+      const drawerRender = document.getElementById('drawerRender');
+      const drawerDesc = document.getElementById('drawerDesc');
+      const drawerDrawing = document.getElementById('drawerDrawing');
+
+      let panX = -40;
+      let panY = -20;
+      let activeIdx = -1;
+      let isDragging = false;
+      let hasMoved = false;
+      let startX = 0;
+      let startY = 0;
+      let originX = 0;
+      let originY = 0;
+
+      function applyPan(smooth = false) {
+        board.style.transition = smooth ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        board.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`;
+        viewport.style.backgroundPosition = `${(panX % 28).toFixed(1)}px ${(panY % 28).toFixed(1)}px`;
+      }
+
+      function clampPan(x, y) {
+        const minX = Math.min(0, window.innerWidth - 2200 - 80);
+        const minY = Math.min(0, window.innerHeight - 1450 - 80);
+        return [
+          Math.max(minX, Math.min(120, x)),
+          Math.max(minY, Math.min(100, y)),
+        ];
+      }
+
+      function renderBoard() {
+        board.innerHTML = '';
+        PLATES.forEach((plate, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `drawing-node${idx === activeIdx ? ' is-selected' : ''}`;
+          btn.style.left = `${plate.x}px`;
+          btn.style.top = `${plate.y}px`;
+          btn.style.width = `${plate.w}px`;
+          btn.innerHTML = `
+            <img src="${plate.drawing}" alt="${plate.title}" />
+            <div class="drawing-caption">
+              <span class="drawing-num">${plate.num}</span>
+              <span class="drawing-title">${plate.title}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            if (hasMoved) return;
+            openDrawer(idx);
+          });
+          board.appendChild(btn);
+        });
+      }
+
+      function renderDock() {
+        dock.innerHTML = '';
+        const resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'dock-btn';
+        resetBtn.textContent = 'Reset View';
+        resetBtn.addEventListener('click', () => {
+          panX = -40;
+          panY = -20;
+          applyPan(true);
+          closeDrawer();
+        });
+        dock.appendChild(resetBtn);
+
+        const sep = document.createElement('span');
+        sep.className = 'dock-sep';
+        dock.appendChild(sep);
+
+        PLATES.forEach((plate, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `dock-btn${idx === activeIdx ? ' is-active' : ''}`;
+          b.textContent = plate.shortLabel;
+          b.addEventListener('click', () => {
+            focusPlate(idx);
+            openDrawer(idx);
+          });
+          dock.appendChild(b);
+        });
+      }
+
+      function focusPlate(idx) {
+        const p = PLATES[idx];
+        const drawerOffset = window.innerWidth > 900 ? 200 : 0;
+        const targetX = window.innerWidth / 2 - drawerOffset - (p.x + p.w / 2);
+        const targetY = window.innerHeight / 2 - (p.y + 180);
+        [panX, panY] = clampPan(targetX, targetY);
+        applyPan(true);
+      }
+
+      function openDrawer(idx) {
+        activeIdx = idx;
+        const p = PLATES[idx];
+        drawerIndex.textContent = `PLATE ${p.num} / 0${PLATES.length}`;
+        drawerTitle.textContent = p.title;
+        drawerSpec.textContent = p.spec;
+        drawerRender.src = p.render;
+        drawerRender.alt = p.title;
+        drawerDrawing.src = p.drawing;
+        drawerDrawing.alt = p.title;
+        drawerDesc.textContent = p.desc;
+        drawer.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        syncSelectionUI();
+      }
+
+      function closeDrawer() {
+        activeIdx = -1;
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        syncSelectionUI();
+      }
+
+      function syncSelectionUI() {
+        board.querySelectorAll('.drawing-node').forEach((el, idx) => {
+          el.classList.toggle('is-selected', idx === activeIdx);
+        });
+        const dockBtns = dock.querySelectorAll('.dock-btn');
+        dockBtns.forEach((el, i) => {
+          if (i === 0) return;
+          el.classList.toggle('is-active', i - 1 === activeIdx);
+        });
+      }
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        isDragging = true;
+        hasMoved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        originX = panX;
+        originY = panY;
+        viewport.classList.add('is-dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!hasMoved && Math.hypot(dx, dy) > 6) {
+          hasMoved = true;
+        }
+        if (!hasMoved) return;
+        [panX, panY] = clampPan(originX + dx, originY + dy);
+        applyPan(false);
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove('is-dragging');
+        if (hasMoved) {
+          requestAnimationFrame(() => {
+            hasMoved = false;
+          });
+        }
+      });
+
+      viewport.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          [panX, panY] = clampPan(panX - e.deltaX, panY - e.deltaY);
+          applyPan(false);
+        },
+        { passive: false }
+      );
+
+      document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+      document.getElementById('drawerPrev').addEventListener('click', () => {
+        const next = activeIdx <= 0 ? PLATES.length - 1 : activeIdx - 1;
+        focusPlate(next);
+        openDrawer(next);
+      });
+      document.getElementById('drawerNext').addEventListener('click', () => {
+        const next = (activeIdx + 1) % PLATES.length;
+        focusPlate(next);
+        openDrawer(next);
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeIdx !== -1) closeDrawer();
+      });
+
+      renderBoard();
+      renderDock();
+      applyPan(false);
+    </script>
+  </body>
+</html>

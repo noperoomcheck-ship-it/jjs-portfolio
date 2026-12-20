@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "4.0.0",
+  "defaultTheme": "awwwards_light_editorial",
+  "description": "Awwwards Showcase Light Editorial (#E9E9E9 / #F8F8F8 / #222222 / #191718 / #FFF083) + Dark Stage Grid/Orbit",
+  "themes": {
+    "awwwards_light_editorial": {
+      "shortLabel": "SHOWCASE",
+      "label": "Awwwards Light Editorial",
+      "color": {
+        "bgCanvas": "#F8F8F8",
+        "bgSurface": "#FFFFFF",
+        "bgElevated": "#E9E9E9",
+        "bgInverse": "#191718",
+        "textPrimary": "#222222",
+        "textSecondary": "#6B6B6B",
+        "textMuted": "#8C8C8C",
+        "textInverse": "#FFFFFF",
+        "accentPrimary": "#222222",
+        "accentPrimaryHover": "#141414",
+        "accentPrimarySoft": "rgba(34, 34, 34, 0.06)",
+        "accentSecondary": "#FF3932",
+        "accentSecondarySoft": "rgba(255, 240, 131, 0.25)",
+        "borderSubtle": "rgba(34, 34, 34, 0.10)",
+        "borderStrong": "rgba(34, 34, 34, 0.24)",
+        "semanticBefore": "#D93829",
+        "semanticAfter": "#2F6F4E",
+        "semanticStage1": "#FFA41B",
+        "semanticStage2": "#6B6B6B",
+        "drawerBackdrop": "rgba(25, 23, 24, 0.56)"
+      }
+    },
+    "dark_atelier": {
+      "shortLabel": "ATELIER",
+      "label": "Griflan Dark Atelier",
+      "color": {
+        "bgCanvas": "#181616",
+        "bgSurface": "#211E1F",
+        "bgElevated": "#2A2627",
+        "bgInverse": "#FFFDDB",
+        "textPrimary": "#FFFDDB",
+        "textSecondary": "#FFFFFF",
+        "textMuted": "#8C867C",
+        "textInverse": "#181616",
+        "accentPrimary": "#FFFDDB",
+        "accentPrimaryHover": "#FFFFFF",
+        "accentPrimarySoft": "rgba(255, 253, 219, 0.09)",
+        "accentSecondary": "#FF3932",
+        "accentSecondarySoft": "rgba(255, 57, 50, 0.14)",
+        "borderSubtle": "rgba(255, 255, 255, 0.08)",
+        "borderStrong": "rgba(255, 255, 255, 0.18)",
+        "semanticBefore": "#FF3932",
+        "semanticAfter": "#78A88D",
+        "semanticStage1": "#FF3932",
+        "semanticStage2": "#78736B",
+        "drawerBackdrop": "rgba(12, 10, 10, 0.78)"
+      }
+    },
+    "paper_terracotta": {
+      "shortLabel": "PAPER",
+      "label": "Paper & Terracotta",
+      "color": {
+        "bgCanvas": "#F6F4EF",
+        "bgSurface": "#FBF9F5",
+        "bgElevated": "#ECE8E0",
+        "bgInverse": "#141311",
+        "textPrimary": "#141311",
+        "textSecondary": "#4A463F",
+        "textMuted": "#7A746B",
+        "textInverse": "#F6F4EF",
+        "accentPrimary": "#141311",
+        "accentPrimaryHover": "#2B2925",
+        "accentPrimarySoft": "#E6E1D7",
+        "accentSecondary": "#9A4D32",
+        "accentSecondarySoft": "#EFE4DE",
+        "borderSubtle": "#DDD8CE",
+        "borderStrong": "#B8B0A2",
+        "semanticBefore": "#A63A2B",
+        "semanticAfter": "#2E5A44",
+        "semanticStage1": "#9A4D32",
+        "semanticStage2": "#7A746B",
+        "drawerBackdrop": "rgba(20, 19, 17, 0.42)"
+      }
+    },
+    "pure_monochrome": {
+      "shortLabel": "MONO",
+      "label": "Pure Monochrome",
+      "color": {
+        "bgCanvas": "#F6F4EF",
+        "bgSurface": "#FBF9F5",
+        "bgElevated": "#EAE6DD",
+        "bgInverse": "#141311",
+        "textPrimary": "#141311",
+        "textSecondary": "#3E3B36",
+        "textMuted": "#757068",
+        "textInverse": "#F6F4EF",
+        "accentPrimary": "#141311",
+        "accentPrimaryHover": "#2C2925",
+        "accentPrimarySoft": "#E4DFD5",
+        "accentSecondary": "#141311",
+        "accentSecondarySoft": "#E4DFD5",
+        "borderSubtle": "#D8D3C8",
+        "borderStrong": "#9C968B",
+        "semanticBefore": "#141311",
+        "semanticAfter": "#141311",
+        "semanticStage1": "#141311",
+        "semanticStage2": "#757068",
+        "drawerBackdrop": "rgba(20, 19, 17, 0.48)"
+      }
+    }
+  },
+  "typography": {
+    "fontDisplay": "'Inter Tight', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif",
+    "fontBody": "'Pretendard Variable', 'Pretendard', 'Inter Tight', 'Noto Sans KR', 'Malgun Gothic', sans-serif",
+    "fontMono": "'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace"
+  },
+  "layout": {
+    "containerMaxWidth": "1380px",
+    "sectionGap": "clamp(48px, 7.5vw, 128px)",
+    "gridGap": "2.25rem",
+    "radiusPlate": "16px",
+    "radiusSm": "8px",
+    "radiusMd": "12px",
+    "radiusLg": "16px",
+    "radiusPill": "72px",
+    "drawerWidth": "min(920px, 94vw)"
+  },
+  "referenceOverride": {
+    "enabled": false,
+    "overrides": {}
+  }
+}

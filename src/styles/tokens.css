@@ -1,0 +1,96 @@
+:root {
+  /* Studio KO × OFFICE KGDVS Editorial Tokens (Black · Deep Green · White) */
+  --aw-bg-header: #ffffff;
+  --aw-bg-header-sticky: rgba(255, 255, 255, 0.96);
+  --aw-bg-canvas: #ffffff;
+  --aw-bg-surface: #ffffff;
+  --aw-bg-elevated: #f7f8f7;
+  --aw-bg-input: transparent;
+  --aw-bg-dark-stage: #111111;
+  --aw-bg-dark-ink: #111111;
+  --aw-bg-float: #ffffff;
+  --aw-bg-float-inner: #ffffff;
+  --aw-bg-paper-mat: #ffffff;
+
+  --aw-text-primary: #111111;
+  --aw-text-secondary: #111111;
+  --aw-text-muted: #555555;
+  --aw-text-on-dark: #ffffff;
+  --aw-text-on-dark-cream: #f4f6f4;
+
+  --aw-accent-green: #163024;
+  --aw-accent-green-hover: #1f4433;
+  --aw-accent-green-soft: rgba(22, 48, 36, 0.08);
+  --aw-accent-yellow: #163024;
+  --aw-accent-amber: #163024;
+  --aw-accent-red: #111111;
+  --aw-accent-cobalt: #163024;
+  --aw-accent-cobalt-soft: rgba(22, 48, 36, 0.08);
+
+  --aw-dotted-color: rgba(17, 17, 17, 0.14);
+  --aw-hairline-subtle: rgba(17, 17, 17, 0.14);
+  --aw-pill-border: rgba(17, 17, 17, 0.22);
+  --aw-dark-hairline: rgba(255, 255, 255, 0.18);
+
+  --aw-font-display: 'Instrument Serif', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+  --aw-font-body: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --aw-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --aw-text-hero: clamp(3.2rem, 8.2vw, 7.6rem);
+  --aw-text-h2: clamp(1.75rem, 3.2vw, 3rem);
+  --aw-text-body: clamp(0.95rem, 1.05vw, 1.0625rem);
+  --aw-text-micro: 0.75rem;
+  --aw-lh-display: 0.94;
+  --aw-track-display: -0.04em;
+  --aw-lh-ko: 1.55;
+
+  --aw-container-max: 1380px;
+  --aw-gutter: clamp(20px, 3.6vw, 52px);
+  --aw-section-gap: clamp(48px, 7.5vw, 128px);
+  --aw-radius-plate: 0px;
+  --aw-radius-control: 0px;
+  --aw-radius-float: 0px;
+  --aw-radius-pill: 0px;
+
+  /* Lower Surface, Detail Drawer & Sub-view Compatible Tokens */
+  --pf-bg-canvas: var(--aw-bg-canvas);
+  --pf-bg-surface: var(--aw-bg-surface);
+  --pf-bg-elevated: var(--aw-bg-elevated);
+  --pf-bg-inverse: var(--aw-bg-dark-stage);
+
+  --pf-text-primary: var(--aw-text-primary);
+  --pf-text-secondary: var(--aw-text-secondary);
+  --pf-text-muted: var(--aw-text-muted);
+  --pf-text-inverse: var(--aw-text-on-dark);
+
+  --pf-accent-primary: var(--aw-bg-dark-ink);
+  --pf-accent-primary-hover: #141414;
+  --pf-accent-primary-soft: rgba(34, 34, 34, 0.06);
+  --pf-accent-secondary: var(--aw-accent-red);
+  --pf-accent-secondary-soft: rgba(255, 240, 131, 0.25);
+
+  --pf-border-subtle: rgba(34, 34, 34, 0.1);
+  --pf-border-strong: rgba(34, 34, 34, 0.24);
+
+  --pf-status-before: #d93829;
+  --pf-status-after: #2f6f4e;
+  --pf-status-stage1: #ffa41b;
+  --pf-status-progress: #ffa41b;
+  --pf-status-coming: #6b6b6b;
+
+  --pf-font-display: var(--aw-font-display);
+  --pf-font-body: var(--aw-font-body);
+  --pf-font-mono: var(--aw-font-mono);
+
+  --pf-container-max: var(--aw-container-max);
+  --pf-section-gap: var(--aw-section-gap);
+  --pf-grid-gap: 2.25rem;
+
+  --pf-radius-plate: var(--aw-radius-plate);
+  --pf-radius-sm: var(--aw-radius-control);
+  --pf-radius-md: var(--aw-radius-float);
+  --pf-radius-lg: var(--aw-radius-plate);
+  --pf-radius-pill: var(--aw-radius-pill);
+
+  --pf-drawer-width: min(920px, 94vw);
+  --pf-drawer-backdrop: rgba(25, 23, 24, 0.56);
+}

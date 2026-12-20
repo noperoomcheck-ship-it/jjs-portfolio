@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJS — Structural Layout Prototypes (01–06)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: rgba(17, 17, 17, 0.56);
+      --line: rgba(17, 17, 17, 0.14);
+      --cobalt: #0052ff;
+      --cobalt-soft: rgba(0, 82, 255, 0.08);
+      --font-sans: 'Inter Tight', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Top Bar */
+    .proto-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proto-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proto-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .proto-brand-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+    }
+
+    .proto-brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .proto-back-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .proto-back-link:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    /* Tabs */
+    .proto-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(140px, 1fr));
+      overflow-x: auto;
+    }
+
+    .proto-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 16px;
+      border-right: 1px solid var(--line);
+      text-align: left;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .proto-tab:last-child { border-right: none; }
+
+    .proto-tab-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .proto-tab-name {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .proto-tab:hover {
+      background: rgba(17, 17, 17, 0.025);
+    }
+
+    .proto-tab.is-active {
+      background: var(--cobalt-soft);
+      box-shadow: inset 0 -2px 0 var(--cobalt);
+    }
+
+    .proto-tab.is-active .proto-tab-num {
+      color: var(--cobalt);
+      font-weight: 500;
+    }
+
+    /* Stage */
+    .proto-stage {
+      min-height: calc(100vh - 110px);
+      padding: 28px 24px 64px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .proto-panel { display: none; }
+    .proto-panel.is-active { display: block; }
+
+    .panel-meta {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .panel-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.5;
+    }
+
+    /* 1. Timeline Scrubber */
+    .timeline-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip-group {
+      display: flex;
+      border: 1px solid var(--line);
+    }
+
+    .chip-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 8px 16px;
+      border-right: 1px solid var(--line);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .chip-btn:last-child { border-right: none; }
+    .chip-btn:hover { background: rgba(17, 17, 17, 0.03); }
+    .chip-btn.is-active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .timeline-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .timeline-strip {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 20px 0 28px;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .timeline-card {
+      flex: 0 0 320px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .timeline-card:hover {
+      border-color: var(--cobalt);
+      transform: translateY(-2px);
+    }
+
+    .timeline-card.is-hidden { display: none; }
+
+    .timeline-card-head {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .timeline-year { color: var(--cobalt); font-weight: 500; }
+
+    .timeline-card img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #f5f5f5;
+    }
+
+    .timeline-card-body {
+      padding: 14px 12px;
+    }
+
+    .timeline-card-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .timeline-card-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 2. Draggable Drafting-Table Canvas */
+    .canvas-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .canvas-reset-btn {
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      font-size: 11px;
+    }
+    .canvas-reset-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .drafting-shell {
+      position: relative;
+      height: 560px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: #ffffff;
+      user-select: none;
+    }
+
+    .drafting-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      cursor: grab;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      touch-action: none;
+    }
+
+    .drafting-viewport.is-dragging { cursor: grabbing; }
+
+    .drafting-board {
+      position: relative;
+      width: 1400px;
+      height: 920px;
+      will-change: transform;
+    }
+
+    .drafting-item {
+      position: absolute;
+      width: 320px;
+      background: transparent;
+      border: none;
+    }
+
+    .drafting-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 230px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .drafting-item-title {
+      padding-top: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .drafting-item:hover .drafting-item-title {
+      opacity: 1;
+    }
+
+    /* 3. Blueprint Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--ink);
+      min-height: 540px;
+    }
+
+    .split-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .split-pane-left {
+      border-right: 1px solid var(--ink);
+      background: #fafafa;
+    }
+
+    .split-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .split-media {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .split-media img {
+      max-width: 100%;
+      max-height: 390px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .split-pane-right .split-media img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+    }
+
+    .split-foot {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 4. Structural Grid Breakdown */
+    .gkc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--ink);
+    }
+
+    .gkc-cell {
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      transition: background 0.16s ease;
+    }
+
+    .gkc-cell:hover { background: rgba(17, 17, 17, 0.02); }
+    .gkc-cell.is-active {
+      background: var(--cobalt-soft);
+      box-shadow: inset 0 0 0 1px var(--cobalt);
+    }
+
+    .gkc-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cobalt);
+    }
+
+    .gkc-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 10px 0 8px;
+    }
+
+    .gkc-copy {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .gkc-detail-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      border: 1px solid var(--ink);
+      border-top: none;
+    }
+
+    .gkc-detail-text {
+      padding: 20px;
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .gkc-detail-img {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 5. Day / Night Spatial Lighting Toggle */
+    .lighting-stage {
+      border: 1px solid var(--ink);
+      padding: 24px;
+      transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .lighting-stage.is-night {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    .lighting-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid currentColor;
+      border-bottom-color: rgba(128, 128, 128, 0.25);
+    }
+
+    .lighting-toggle {
+      display: inline-flex;
+      border: 1px solid currentColor;
+    }
+
+    .lighting-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 8px 16px;
+    }
+
+    .lighting-btn.is-active {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .lighting-frame {
+      position: relative;
+      overflow: hidden;
+      height: 440px;
+      background: #000000;
+    }
+
+    .lighting-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: filter 0.45s ease, transform 0.45s ease;
+      filter: brightness(1.03) contrast(1.02) saturate(1.02);
+    }
+
+    .lighting-stage.is-night .lighting-frame img {
+      filter: brightness(0.62) contrast(1.18) sepia(0.28) saturate(1.15);
+    }
+
+    .lighting-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background: radial-gradient(circle at 52% 48%, rgba(255, 196, 112, 0.28), rgba(10, 12, 18, 0.58) 72%);
+    }
+
+    .lighting-stage.is-night .lighting-glow { opacity: 1; }
+
+    /* 6. Swiss Broadsheet + Floating Dock */
+    .broadsheet {
+      position: relative;
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      padding-bottom: 84px;
+    }
+
+    .broadsheet-mast {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .broadsheet-mast-title {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .broadsheet-cols {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+
+    .broadsheet-col {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+    }
+
+    .broadsheet-col:last-child { border-right: none; }
+
+    .broadsheet-col.is-highlight {
+      background: var(--cobalt-soft);
+    }
+
+    .broadsheet-col img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      margin: 12px 0;
+      border: 1px solid var(--line);
+    }
+
+    .broadsheet-h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .broadsheet-p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .floating-dock {
+      position: sticky;
+      bottom: 20px;
+      margin: 24px auto 0;
+      width: fit-content;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      background: #111111;
+      color: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(17, 17, 17, 0.22);
+    }
+
+    .dock-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .dock-pill:hover { color: #ffffff; }
+    .dock-pill.is-active {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      .split-grid,
+      .gkc-grid,
+      .gkc-detail-bar,
+      .broadsheet-cols {
+        grid-template-columns: 1fr;
+      }
+      .split-pane-left,
+      .gkc-detail-text,
+      .broadsheet-col {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="proto-header">
+    <div class="proto-top-row">
+      <div class="proto-brand">
+        <span class="proto-brand-code">03_portfolio_web / Prototypes</span>
+        <span class="proto-brand-title">Structural Layout Proposals (01–06)</span>
+      </div>
+      <a class="proto-back-link" href="/">← Back to Live Portfolio</a>
+    </div>
+    <nav class="proto-tabs" role="tablist" aria-label="Layout Prototypes">
+      <button class="proto-tab is-active" role="tab" aria-selected="true" data-tab="1">
+        <span class="proto-tab-num">01 / CHRONO</span>
+        <span class="proto-tab-name">Timeline Scrubber</span>
+      </button>
+      <button class="proto-tab" role="tab" aria-selected="false" data-tab="2">
+        <span class="proto-tab-num">02 / OH ARCH</span>
+        <span class="proto-tab-name">Drafting Canvas</span>
+      </button>
+      <button class="proto-tab" role="tab" aria-selected="false" data-tab="3">
+        <span class="proto-tab-num">03 / PROCESS</span>
+        <span class="proto-tab-name">Blueprint Split</span>
+      </button>
+      <button class="proto-tab" role="tab" aria-selected="false" data-tab="4">
+        <span class="proto-tab-num">04 / GKC</span>
+        <span class="proto-tab-name">Structural Grid</span>
+      </button>
+      <button class="proto-tab" role="tab" aria-selected="false" data-tab="5">
+        <span class="proto-tab-num">05 / 25 RES</span>
+        <span class="proto-tab-name">Day / Night Toggle</span>
+      </button>
+      <button class="proto-tab" role="tab" aria-selected="false" data-tab="6">
+        <span class="proto-tab-num">06 / SWISS</span>
+        <span class="proto-tab-name">Broadsheet + Dock</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="proto-stage">
+    <!-- TAB 1: Timeline Scrubber -->
+    <section class="proto-panel is-active" id="panel-1">
+      <div class="panel-meta">
+        <div>
+          <div class="panel-kicker">Proposal 01 · Chronological Scrubber (2024–2026)</div>
+          <h1 class="panel-title">Timeline Scrubber (2024–2026)</h1>
+        </div>
+        <p class="panel-desc">연도별 필터 버튼을 눌러 수평 연대기 스트립의 작업물을 즉시 필터링합니다.</p>
+      </div>
+
+      <div class="timeline-controls">
+        <div class="chip-group" role="group" aria-label="Year filter">
+          <button class="chip-btn is-active" data-year="all">All</button>
+          <button class="chip-btn" data-year="2024">2024</button>
+          <button class="chip-btn" data-year="2025">2025</button>
+          <button class="chip-btn" data-year="2026">2026</button>
+        </div>
+        <div class="timeline-count" id="timeline-count">Showing 4 / 4 works</div>
+      </div>
+
+      <div class="timeline-strip" id="timeline-strip">
+        <article class="timeline-card" data-year="2026">
+          <div class="timeline-card-head">
+            <span>01 / PAVILION</span>
+            <span class="timeline-year">2026</span>
+          </div>
+          <img src="./assets/works/flaneur/cover-1f-gallery.jpg" alt="Flaneur 1F Gallery" />
+          <div class="timeline-card-body">
+            <h3 class="timeline-card-title">Flâneur — Urban Gallery</h3>
+            <p class="timeline-card-sub">Interior / Exhibition · Seoul</p>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-year="2025">
+          <div class="timeline-card-head">
+            <span>02 / MEMORIAL</span>
+            <span class="timeline-year">2025</span>
+          </div>
+          <img src="./assets/works/memorial-hall/main-space-pinup.jpg" alt="0416 Memorial" />
+          <div class="timeline-card-body">
+            <h3 class="timeline-card-title">0416 Memorial Hall</h3>
+            <p class="timeline-card-sub">Spatial Architecture · Ansan</p>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-year="2025">
+          <div class="timeline-card-head">
+            <span>03 / LIVING LAB</span>
+            <span class="timeline-year">2025</span>
+          </div>
+          <img src="./assets/works/daangn-node/cover-axon-matrix.png" alt="Daangn Node Axon" />
+          <div class="timeline-card-body">
+            <h3 class="timeline-card-title">Daangn Node Matrix</h3>
+            <p class="timeline-card-sub">P-Semester Living Lab · Axonometric</p>
+          </div>
+        </article>
+
+        <article class="timeline-card" data-year="2024">
+          <div class="timeline-card-head">
+            <span>04 / DIAGRAM</span>
+            <span class="timeline-year">2024</span>
+          </div>
+          <img src="./assets/diagrams/lifestyle_comparison_sketch.svg" alt="Lifestyle Comparison Sketch" />
+          <div class="timeline-card-body">
+            <h3 class="timeline-card-title">Spatial Lifestyle Study</h3>
+            <p class="timeline-card-sub">Early Concept Diagram · Monograph</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: Draggable Drafting-Table Canvas -->
+    <section class="proto-panel" id="panel-2">
+      <div class="panel-meta">
+        <div>
+          <div class="panel-kicker">Proposal 02 · OH Architecture Pattern</div>
+          <h1 class="panel-title">Draggable Drafting-Table Canvas</h1>
+        </div>
+        <p class="panel-desc">건축가의 제도판 위 도면처럼 테두리 없는 드로잉을 자유롭게 패닝하며 탐색합니다.</p>
+      </div>
+
+      <div class="canvas-toolbar">
+        <span>Drag board to pan</span>
+        <button class="canvas-reset-btn" id="canvas-reset">Reset View</button>
+      </div>
+
+      <div class="drafting-shell">
+        <div class="drafting-viewport" id="drafting-viewport">
+          <div class="drafting-board" id="drafting-board">
+            <div class="drafting-item" style="left: 48px; top: 44px; width: 340px;">
+              <img src="./assets/drawings/flaneur-1f-plan.svg" alt="01 플라뇌르 1F 평면도" />
+              <div class="drafting-item-title">01 플라뇌르 — 1F Plan (CAD)</div>
+            </div>
+            <div class="drafting-item" style="left: 440px; top: 36px; width: 340px;">
+              <img src="./assets/drawings/flaneur-2f-plan.svg" alt="01 플라뇌르 2F 평면도" />
+              <div class="drafting-item-title">01 플라뇌르 — 2F Plan (CAD)</div>
+            </div>
+            <div class="drafting-item" style="left: 800px; top: 90px; width: 320px;">
+              <img src="./assets/works/memorial-hall/plate-slot.svg" alt="02 0416 memorial 도면" />
+              <div class="drafting-item-title">02 0416 memorial</div>
+            </div>
+            <div class="drafting-item" style="left: 140px; top: 310px; width: 340px;">
+              <img src="./assets/works/daangn-node/cover-axon-matrix.png" alt="03 당근 노드 액소노메트릭" />
+              <div class="drafting-item-title">03 당근 노드</div>
+            </div>
+            <div class="drafting-item" style="left: 550px; top: 340px; width: 320px;">
+              <img src="./assets/diagrams/lifestyle_comparison_sketch.svg" alt="04 상대원3동 생활 비교 스케치" />
+              <div class="drafting-item-title">04 상대원3동 — Lifestyle Sketch</div>
+            </div>
+            <div class="drafting-item" style="left: 920px; top: 360px; width: 300px;">
+              <img src="./assets/diagrams/entrance_detail_sketch.svg" alt="04 상대원3동 진입부 디테일 스케치" />
+              <div class="drafting-item-title">04 상대원3동 — Entrance Detail</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Blueprint Split -->
+    <section class="proto-panel" id="panel-3">
+      <div class="panel-meta">
+        <div>
+          <div class="panel-kicker">Proposal 03 · Process vs Output</div>
+          <h1 class="panel-title">Blueprint Split (50 / 50)</h1>
+        </div>
+        <p class="panel-desc">좌측 모노크롬 도면·스케치 프로세스와 우측 완공 공간 렌더를 50/50 분할 화면으로 대조합니다.</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="split-pane split-pane-left">
+          <div class="split-pane-head">
+            <span>LEFT · MONOCHROME PROCESS SKETCH</span>
+            <span style="color: var(--cobalt);">STEP 01 / DIAGRAM</span>
+          </div>
+          <div class="split-media">
+            <img src="./assets/diagrams/lifestyle_comparison_sketch.svg" alt="Process Sketch" />
+          </div>
+          <div class="split-foot">
+            <span>SOURCE: lifestyle_comparison_sketch.svg</span>
+            <span>LINEWORK / 1:100</span>
+          </div>
+        </div>
+
+        <div class="split-pane split-pane-right">
+          <div class="split-pane-head">
+            <span>RIGHT · COMPLETED SPATIAL RENDER</span>
+            <div class="chip-group">
+              <button class="chip-btn is-active" data-split-src="./assets/works/memorial-hall/main-space-pinup.jpg" data-split-label="0416 Memorial · Ansan">0416</button>
+              <button class="chip-btn" data-split-src="./assets/works/flaneur/cover-1f-gallery.jpg" data-split-label="Flâneur · 1F Gallery">Flâneur</button>
+            </div>
+          </div>
+          <div class="split-media">
+            <img id="split-output-img" src="./assets/works/memorial-hall/main-space-pinup.jpg" alt="Completed Spatial Render" />
+          </div>
+          <div class="split-foot">
+            <span id="split-output-label">0416 Memorial · Ansan</span>
+            <span>OUTPUT / FULL RENDER</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Structural Grid Breakdown -->
+    <section class="proto-panel" id="panel-4">
+      <div class="panel-meta">
+        <div>
+          <div class="panel-kicker">Proposal 04 · GKC Architecture Pattern</div>
+          <h1 class="panel-title">Structural Grid Breakdown</h1>
+        </div>
+        <p class="panel-desc">1px 건축 그리드 셀을 클릭해 Site → Massing → Material → Detail 단계별 구조 분해 노트를 확인합니다.</p>
+      </div>
+
+      <div class="gkc-grid" id="gkc-grid">
+        <button class="gkc-cell is-active" data-gkc="0">
+          <span class="gkc-num">01 / SITE</span>
+          <div>
+            <h3 class="gkc-title">01 Site</h3>
+            <p class="gkc-copy">호수 수평선과 도시 보행 축이 만나는 개방형 대지 경계 설정.</p>
+          </div>
+        </button>
+        <button class="gkc-cell" data-gkc="1">
+          <span class="gkc-num">02 / MASSING</span>
+          <div>
+            <h3 class="gkc-title">02 Massing</h3>
+            <p class="gkc-copy">분절된 매스 사이로 시선과 빛의 틈을 여는 공간 볼륨 구성.</p>
+          </div>
+        </button>
+        <button class="gkc-cell" data-gkc="2">
+          <span class="gkc-num">03 / MATERIAL</span>
+          <div>
+            <h3 class="gkc-title">03 Material</h3>
+            <p class="gkc-copy">노출 콘크리트·브러시드 스틸·수면 반사를 통한 절제된 물성.</p>
+          </div>
+        </button>
+        <button class="gkc-cell" data-gkc="3">
+          <span class="gkc-num">04 / DETAIL</span>
+          <div>
+            <h3 class="gkc-title">04 Detail</h3>
+            <p class="gkc-copy">1px 헤어라인 접합부와 동선 다이어그램 기반의 정밀 디테일.</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="gkc-detail-bar">
+        <div class="gkc-detail-text">
+          <span class="panel-kicker" id="gkc-detail-code">01 / SITE ANALYSIS</span>
+          <strong id="gkc-detail-heading" style="font-size: 18px;">대지 맥락 및 수평선 개방 전략</strong>
+          <p id="gkc-detail-body" style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55;">
+            안산 화랑유원지 수변 경계와 보행 진입로를 분석해, 기념관의 폐쇄적 매스를 열주와 수면 위 동선으로 치환합니다.
+          </p>
+        </div>
+        <img id="gkc-detail-img" class="gkc-detail-img" src="./assets/works/memorial-hall/main-space-pinup.jpg" alt="Structural Breakdown Visual" />
+      </div>
+    </section>
+
+    <!-- TAB 5: Day / Night Spatial Lighting Toggle -->
+    <section class="proto-panel" id="panel-5">
+      <div class="panel-meta">
+        <div>
+          <div class="panel-kicker">Proposal 05 · 25 Residences Pattern</div>
+          <h1 class="panel-title">Day / Night Spatial Lighting Toggle</h1>
+        </div>
+        <p class="panel-desc">공간 포트폴리오 렌더의 주간 자연광(#FFFFFF)과 야간 간접 조명(#111111) 분위기를 즉시 전환합니다.</p>
+      </div>
+
+      <div class="lighting-stage" id="lighting-stage">
+        <div class="lighting-bar">
+          <span style="font-family: var(--font-mono); font-size: 12px;" id="lighting-status">
+            MODE: DAYLIGHT (6500K · NATURAL EXPOSURE)
+          </span>
+          <div class="lighting-toggle">
+            <button class="lighting-btn is-active" data-light="day">DAY</button>
+            <button class="lighting-btn" data-light="night">NIGHT</button>
+          </div>
+        </div>
+        <div class="lighting-frame">
+          <img src="./assets/works/flaneur/cover-1f-gallery.jpg" alt="Spatial Lighting Render" />
+          <div class="lighting-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Swiss Broadsheet + Floating Dock -->
+    <section class="proto-panel" id="panel-6">
+      <div class="panel-meta">
+        <div>
+          <div class="panel-kicker">Proposal 06 · Printed Artifact Grid + Floating Pill Dock</div>
+          <h1 class="panel-title">Swiss Broadsheet + Floating Dock</h1>
+        </div>
+        <p class="panel-desc">1px 신문형 컬럼 그리드와 하단 플로팅 필 독을 결합해 아카이브를 인쇄 아티팩트처럼 탐색합니다.</p>
+      </div>
+
+      <div class="broadsheet">
+        <div class="broadsheet-mast">
+          <span>VOL. 05 / SEOUL · ANSAN</span>
+          <span class="broadsheet-mast-title">J.J.S. ARCHIVE BROADSHEET</span>
+          <span style="text-align: right;">37.3195° N · 126.8132° E</span>
+        </div>
+
+        <div class="broadsheet-cols">
+          <article class="broadsheet-col is-highlight" id="bs-col-hero">
+            <div class="panel-kicker">01 / MONOGRAPH LEAD</div>
+            <h3 class="broadsheet-h3">0416 Memorial Hall</h3>
+            <img src="./assets/works/memorial-hall/main-space-pinup.jpg" alt="0416 Memorial Broadsheet" />
+            <p class="broadsheet-p">거친 콘크리트 매스 사이로 호수의 수평선이 열리고, 수면 위 304개의 빈 의자가 조용한 여운을 건네는 추모 공간.</p>
+          </article>
+
+          <article class="broadsheet-col" id="bs-col-works">
+            <div class="panel-kicker">02 / EXHIBITION</div>
+            <h3 class="broadsheet-h3">Flâneur 1F Gallery</h3>
+            <img src="./assets/works/flaneur/cover-1f-gallery.jpg" alt="Flaneur Broadsheet" />
+            <p class="broadsheet-p">도시 산책자의 시선 속도에 맞춰 조도와 벽체 비례를 조율한 전시형 리노베이션 프로젝트.</p>
+          </article>
+
+          <article class="broadsheet-col" id="bs-col-index">
+            <div class="panel-kicker">03 / LIVING LAB MATRIX</div>
+            <h3 class="broadsheet-h3">Daangn Node Axon</h3>
+            <img src="./assets/works/daangn-node/cover-axon-matrix.png" alt="Daangn Node Broadsheet" />
+            <p class="broadsheet-p">지역 커뮤니티 노드와 모듈형 공간 유닛의 결합을 액소노메트릭 매트릭스로 도식화한 실험.</p>
+          </article>
+        </div>
+
+        <nav class="floating-dock" aria-label="Broadsheet Floating Dock">
+          <button class="dock-pill is-active" data-bs="bs-col-hero">01 Lead</button>
+          <button class="dock-pill" data-bs="bs-col-works">02 Works</button>
+          <button class="dock-pill" data-bs="bs-col-index">03 Matrix</button>
+          <button class="dock-pill" data-bs="print">Print A4</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tab switching
+    const tabs = document.querySelectorAll('.proto-tab');
+    const panels = document.querySelectorAll('.proto-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.tab;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('is-active', p.id === 'panel-' + id);
+        });
+      });
+    });
+
+    // 1. Timeline Scrubber
+    const yearBtns = document.querySelectorAll('[data-year]');
+    const timelineCards = document.querySelectorAll('.timeline-card');
+    const timelineCount = document.getElementById('timeline-count');
+    yearBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const year = btn.dataset.year;
+        yearBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        let shown = 0;
+        timelineCards.forEach((card) => {
+          const match = year === 'all' || card.dataset.year === year;
+          card.classList.toggle('is-hidden', !match);
+          if (match) shown += 1;
+        });
+        timelineCount.textContent = `Showing ${shown} / ${timelineCards.length} works`;
+      });
+    });
+
+    // 2. Draggable Drafting-Table Canvas
+    const viewport = document.getElementById('drafting-viewport');
+    const board = document.getElementById('drafting-board');
+    const resetBtn = document.getElementById('canvas-reset');
+    let panX = 0, panY = 0, dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
+
+    function applyPan() {
+      board.style.transform = `translate3d(${panX}px, ${panY}px, 0)`;
+    }
+
+    viewport.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseX = panX;
+      baseY = panY;
+      viewport.classList.add('is-dragging');
+      viewport.setPointerCapture(e.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      panX = Math.max(-520, Math.min(180, baseX + (e.clientX - startX)));
+      panY = Math.max(-360, Math.min(140, baseY + (e.clientY - startY)));
+      applyPan();
+    });
+
+    const stopDrag = () => {
+      dragging = false;
+      viewport.classList.remove('is-dragging');
+    };
+    viewport.addEventListener('pointerup', stopDrag);
+    viewport.addEventListener('pointercancel', stopDrag);
+    resetBtn.addEventListener('click', () => { panX = 0; panY = 0; applyPan(); });
+
+    // 3. Blueprint Split switcher
+    const splitBtns = document.querySelectorAll('[data-split-src]');
+    const splitImg = document.getElementById('split-output-img');
+    const splitLabel = document.getElementById('split-output-label');
+    splitBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        splitBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        splitImg.src = btn.dataset.splitSrc;
+        splitLabel.textContent = btn.dataset.splitLabel;
+      });
+    });
+
+    // 4. GKC Structural Grid Breakdown
+    const GKC_DATA = [
+      {
+        code: '01 / SITE ANALYSIS',
+        heading: '대지 맥락 및 수평선 개방 전략',
+        body: '안산 화랑유원지 수변 경계와 보행 진입로를 분석해, 기념관의 폐쇄적 매스를 열주와 수면 위 동선으로 치환합니다.',
+        img: './assets/works/memorial-hall/main-space-pinup.jpg',
+      },
+      {
+        code: '02 / MASSING VOLUMES',
+        heading: '분절된 매스와 빛의 간극',
+        body: '액소노메트릭 매트릭스를 기반으로 공용 프로그램과 정적 추모 공간을 분리하고 사이 마당을 확보합니다.',
+        img: './assets/works/daangn-node/cover-axon-matrix.png',
+      },
+      {
+        code: '03 / MATERIALITY',
+        heading: '노출 콘크리트와 자연광의 대비',
+        body: '물성의 과잉을 배제한 무채색 콘크리트와 유리 면이 계절과 시간대의 광량을 고스란히 담아냅니다.',
+        img: './assets/works/flaneur/cover-1f-gallery.jpg',
+      },
+      {
+        code: '04 / DETAIL & LINEWORK',
+        heading: '1px 구조 선과 생활 시나리오',
+        body: '초기 스케치 다이어그램에서 도출한 사용자 동선과 스케일 비례를 1px 헤어라인 디테일로 통합합니다.',
+        img: './assets/diagrams/lifestyle_comparison_sketch.svg',
+      },
+    ];
+    const gkcCells = document.querySelectorAll('[data-gkc]');
+    const gkcCode = document.getElementById('gkc-detail-code');
+    const gkcHeading = document.getElementById('gkc-detail-heading');
+    const gkcBody = document.getElementById('gkc-detail-body');
+    const gkcImg = document.getElementById('gkc-detail-img');
+
+    gkcCells.forEach((cell) => {
+      cell.addEventListener('click', () => {
+        const idx = Number(cell.dataset.gkc);
+        const item = GKC_DATA[idx];
+        gkcCells.forEach((c) => c.classList.toggle('is-active', c === cell));
+        gkcCode.textContent = item.code;
+        gkcHeading.textContent = item.heading;
+        gkcBody.textContent = item.body;
+        gkcImg.src = item.img;
+      });
+    });
+
+    // 5. Day / Night Spatial Lighting Toggle
+    const lightStage = document.getElementById('lighting-stage');
+    const lightStatus = document.getElementById('lighting-status');
+    const lightBtns = document.querySelectorAll('[data-light]');
+    lightBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isNight = btn.dataset.light === 'night';
+        lightBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        lightStage.classList.toggle('is-night', isNight);
+        lightStatus.textContent = isNight
+          ? 'MODE: NIGHTFALL (2700K · WARM ARCHITECTURAL GLOW)'
+          : 'MODE: DAYLIGHT (6500K · NATURAL EXPOSURE)';
+      });
+    });
+
+    // 6. Swiss Broadsheet Floating Dock
+    const dockPills = document.querySelectorAll('.dock-pill');
+    const bsCols = document.querySelectorAll('.broadsheet-col');
+    dockPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = pill.dataset.bs;
+        if (target === 'print') {
+          window.print();
+          return;
+        }
+        dockPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+        bsCols.forEach((col) => col.classList.toggle('is-highlight', col.id === target));
+        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+  </script>
+</body>
+</html>

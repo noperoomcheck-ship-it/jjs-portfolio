@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept A — Architectural Monograph / Broadsheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: rgba(17, 17, 17, 0.58);
+      --line: rgba(17, 17, 17, 0.16);
+      --surface: #fafafa;
+      --cobalt: #0052ff;
+      --cobalt-soft: rgba(0, 82, 255, 0.08);
+      --font-sans: 'Inter Tight', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    body.is-night {
+      --bg: #111111;
+      --ink: #f4f4f2;
+      --muted: rgba(244, 244, 242, 0.62);
+      --line: rgba(244, 244, 242, 0.18);
+      --surface: #181817;
+      --cobalt-soft: rgba(0, 82, 255, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: background 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Sticky Masthead + Chapter Strip */
+    .mast-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--ink);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .mast-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+    }
+
+    .mast-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .mast-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-align: center;
+    }
+
+    .mast-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .light-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+    }
+
+    .light-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .light-btn.is-active {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .chapter-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .chapter-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      text-decoration: none;
+      color: var(--ink);
+      border-right: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .chapter-link:last-child { border-right: none; }
+    .chapter-link:hover { background: var(--cobalt-soft); color: var(--cobalt); }
+    .chapter-link.is-active {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      box-shadow: inset 0 -2px 0 var(--cobalt);
+    }
+
+    /* Broadsheet Container */
+    .broadsheet {
+      max-width: 1440px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    .chapter-section {
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .chapter-band-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      text-transform: uppercase;
+    }
+
+    .chapter-h2 {
+      margin: 4px 0 0;
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    /* 01 Context Broadsheet 3-Col */
+    .context-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+    }
+
+    .context-col {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .context-col:last-child { border-right: none; }
+
+    .hero-statement {
+      font-size: clamp(28px, 3.4vw, 48px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin: 0;
+    }
+
+    .body-copy {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .plate-frame {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #0d0d0d;
+    }
+
+    .plate-frame img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: filter 0.4s ease;
+    }
+
+    body.is-night .plate-frame img.space-render {
+      filter: brightness(0.68) contrast(1.16) sepia(0.24) saturate(1.12);
+    }
+
+    .plate-caption {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg);
+    }
+
+    /* 02 Plan Interactive Vector Switcher */
+    .plan-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    .plan-sidebar {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .floor-tabs {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+    }
+
+    .floor-tab {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: left;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .floor-tab:last-child { border-bottom: none; }
+    .floor-tab:hover { background: var(--cobalt-soft); }
+    .floor-tab.is-active {
+      background: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .plan-viewport {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      background: var(--bg);
+    }
+
+    .plan-paper-mat {
+      width: 100%;
+      max-width: 780px;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+
+    .plan-paper-mat img {
+      display: block;
+      width: 100%;
+      max-height: 380px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    /* 03 Materiality Ledger */
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .mat-cell {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+    }
+
+    .mat-cell:last-child { border-right: none; }
+
+    .mat-swatch {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .mat-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    /* 04 Space Gallery */
+    .space-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .space-col {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .space-col:last-child { border-right: none; }
+
+    .space-col .plate-frame img {
+      height: 380px;
+    }
+
+    .night-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 198, 120, 0.24), rgba(10, 12, 16, 0.52) 75%);
+    }
+
+    body.is-night .night-glow { opacity: 1; }
+
+    .broadsheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .mast-top,
+      .chapter-nav,
+      .context-grid,
+      .plan-layout,
+      .mat-grid,
+      .space-grid {
+        grid-template-columns: 1fr;
+      }
+      .context-col,
+      .plan-sidebar,
+      .mat-cell,
+      .space-col,
+      .chapter-link {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast-header">
+    <div class="mast-top">
+      <span class="mast-meta">CONCEPT A · MONOGRAPH BROADSHEET</span>
+      <span class="mast-title">JINSEOK JEONG — ARCHIVE VOL. 05</span>
+      <div class="mast-actions">
+        <div class="light-toggle" role="group" aria-label="Day / Night Lighting">
+          <button class="light-btn is-active" data-mode="day">DAY #FFF</button>
+          <button class="light-btn" data-mode="night">NIGHT #111</button>
+        </div>
+      </div>
+    </div>
+    <nav class="chapter-nav" aria-label="Monograph Chapters">
+      <a class="chapter-link is-active" href="#ch-context"><span>01 CONTEXT</span><span>↓</span></a>
+      <a class="chapter-link" href="#ch-plan"><span>02 PLAN</span><span>1F–3F</span></a>
+      <a class="chapter-link" href="#ch-material"><span>03 MATERIALITY</span><span>SPEC</span></a>
+      <a class="chapter-link" href="#ch-space"><span>04 SPACE</span><span>PLATES</span></a>
+    </nav>
+  </header>
+
+  <main class="broadsheet">
+    <!-- 01 CONTEXT -->
+    <section class="chapter-section" id="ch-context">
+      <div class="chapter-band-head">
+        <div>
+          <div class="kicker">Chapter 01 / Editorial Lead</div>
+          <h2 class="chapter-h2">Context & Spatial Thesis</h2>
+        </div>
+        <span class="mast-meta">SEOUL · ANSAN / 2024–2026</span>
+      </div>
+      <div class="context-grid">
+        <div class="context-col">
+          <h1 class="hero-statement">감정을 공간의 비례와 빛의 틈으로 번역하는 건축 아카이브.</h1>
+          <p class="body-copy">
+            인쇄 건축 모노그래프의 1px 수직·수평 컬럼 그리드 위에서, 대지 맥락(01)부터 CAD 평면(02), 물성 스펙(03), 완공 공간의 주·야간 조도 변화(04)까지 하나의 연속된 시퀀스로 읽힙니다.
+          </p>
+        </div>
+        <div class="context-col">
+          <div class="kicker">Featured Lead · 0416 Memorial</div>
+          <div class="plate-frame">
+            <img class="space-render" src="./assets/works/memorial-hall/main-space-pinup.jpg" alt="0416 Memorial" />
+            <div class="night-glow" aria-hidden="true"></div>
+            <div class="plate-caption"><span>0416 MEMORIAL</span><span>2025 / ANSAN</span></div>
+          </div>
+        </div>
+        <div class="context-col">
+          <div class="kicker">Axonometric · Daangn Node</div>
+          <div class="plate-frame" style="background: #ffffff;">
+            <img src="./assets/works/daangn-node/cover-axon-matrix.png" alt="Daangn Node Axon" style="object-fit: contain;" />
+            <div class="plate-caption"><span>DAANGN NODE</span><span>LIVING LAB MATRIX</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PLAN -->
+    <section class="chapter-section" id="ch-plan">
+      <div class="chapter-band-head">
+        <div>
+          <div class="kicker">Chapter 02 / Interactive CAD Vector Switcher</div>
+          <h2 class="chapter-h2">Flâneur — Floor Plans (1F / 2F / 3F)</h2>
+        </div>
+        <span class="mast-meta" id="plan-active-meta">SCALE 1:100 · 1F GALLERY & ENTRY</span>
+      </div>
+      <div class="plan-layout">
+        <div class="plan-sidebar">
+          <div>
+            <div class="kicker" style="margin-bottom: 10px;">Select Floor Level</div>
+            <div class="floor-tabs" role="tablist">
+              <button class="floor-tab is-active" data-floor="1f">
+                <span>1F PLAN</span><span>GALLERY</span>
+              </button>
+              <button class="floor-tab" data-floor="2f">
+                <span>2F PLAN</span><span>ARCHIVE</span>
+              </button>
+              <button class="floor-tab" data-floor="3f">
+                <span>3F PLAN</span><span>TERRACE</span>
+              </button>
+            </div>
+          </div>
+          <p class="body-copy" id="plan-note">
+            1층 진입부는 도시 보행 축을 내부 전시 홀로 자연스럽게 연장하며, 코어와 개방형 갤러리 벽체의 비례를 정밀하게 조율합니다.
+          </p>
+        </div>
+        <div class="plan-viewport">
+          <div class="plan-paper-mat">
+            <img id="plan-img" src="./assets/drawings/flaneur-1f-plan.svg" alt="Flaneur Floor Plan" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 MATERIALITY -->
+    <section class="chapter-section" id="ch-material">
+      <div class="chapter-band-head">
+        <div>
+          <div class="kicker">Chapter 03 / Materiality Ledger</div>
+          <h2 class="chapter-h2">Tectonic Surfaces & Palette</h2>
+        </div>
+        <span class="mast-meta">4 PRIMARY MATERIALS</span>
+      </div>
+      <div class="mat-grid">
+        <div class="mat-cell">
+          <div class="mat-swatch" style="background: #d8d6d0;"></div>
+          <div>
+            <h3 class="mat-title">Exposed Concrete</h3>
+            <p class="body-copy">거친 송판 무늬 노출 콘크리트로 수평적 매스와 중력감을 형성합니다.</p>
+          </div>
+        </div>
+        <div class="mat-cell">
+          <div class="mat-swatch" style="background: #b8bcc2;"></div>
+          <div>
+            <h3 class="mat-title">Brushed Steel</h3>
+            <p class="body-copy">1px 헤어라인 프레임과 난간 디테일에 절제된 금속 반사를 더합니다.</p>
+          </div>
+        </div>
+        <div class="mat-cell">
+          <div class="mat-swatch" style="background: #0052ff;"></div>
+          <div>
+            <h3 class="mat-title">Cobalt Index (#0052FF)</h3>
+            <p class="body-copy">도면 주석과 마스코트, 인터랙션 포커스를 지시하는 단일 시각 악센트.</p>
+          </div>
+        </div>
+        <div class="mat-cell">
+          <div class="mat-swatch" style="background: #ffffff;"></div>
+          <div>
+            <h3 class="mat-title">Daylight / Paper (#FFF)</h3>
+            <p class="body-copy">여백 자체를 빛의 반사면으로 삼아 도면과 공간 사진의 대비를 극대화합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 SPACE -->
+    <section class="chapter-section" id="ch-space">
+      <div class="chapter-band-head">
+        <div>
+          <div class="kicker">Chapter 04 / Completed Space Plates</div>
+          <h2 class="chapter-h2">Day / Night Spatial Atmosphere</h2>
+        </div>
+        <span class="mast-meta" id="space-mode-label">DAYLIGHT 6500K</span>
+      </div>
+      <div class="space-grid">
+        <div class="space-col">
+          <div class="plate-frame">
+            <img class="space-render" src="./assets/works/flaneur/cover-1f-gallery.jpg" alt="Flaneur 1F Gallery Space" />
+            <div class="night-glow" aria-hidden="true"></div>
+            <div class="plate-caption"><span>FLÂNEUR — 1F GALLERY</span><span>EXHIBITION</span></div>
+          </div>
+        </div>
+        <div class="space-col">
+          <div class="plate-frame">
+            <img class="space-render" src="./assets/works/memorial-hall/main-space-pinup.jpg" alt="0416 Memorial Space" />
+            <div class="night-glow" aria-hidden="true"></div>
+            <div class="plate-caption"><span>0416 MEMORIAL — HALL</span><span>WATERFRONT</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="broadsheet-footer">
+      <span>CONCEPT A — ARCHITECTURAL MONOGRAPH / BROADSHEET</span>
+      <span>J.J.S. PORTFOLIO PROTOTYPE</span>
+    </footer>
+  </main>
+
+  <script>
+    // Day / Night Toggle
+    const lightBtns = document.querySelectorAll('.light-btn');
+    const spaceModeLabel = document.getElementById('space-mode-label');
+    lightBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isNight = btn.dataset.mode === 'night';
+        document.body.classList.toggle('is-night', isNight);
+        lightBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        spaceModeLabel.textContent = isNight
+          ? 'NIGHTFALL 2700K — WARM INDIRECT'
+          : 'DAYLIGHT 6500K';
+      });
+    });
+
+    // 1F / 2F / 3F Vector Plan Switcher
+    const PLANS = {
+      '1f': {
+        src: './assets/drawings/flaneur-1f-plan.svg',
+        meta: 'SCALE 1:100 · 1F GALLERY & ENTRY',
+        note: '1층 진입부는 도시 보행 축을 내부 전시 홀로 자연스럽게 연장하며, 코어와 개방형 갤러리 벽체의 비례를 정밀하게 조율합니다.',
+      },
+      '2f': {
+        src: './assets/drawings/flaneur-2f-plan.svg',
+        meta: 'SCALE 1:100 · 2F ARCHIVE & READING',
+        note: '2층 아카이브는 자연채광이 걸러져 들어오는 정적 열람 공간과 수직 보이드가 교차하는 평면 구성을 갖습니다.',
+      },
+      '3f': {
+        src: './assets/drawings/flaneur-3f-plan.svg',
+        meta: 'SCALE 1:100 · 3F STUDIO & TERRACE',
+        note: '3층 스튜디오와 옥상 테라스는 도시 스카이라인을 향해 열리며, 내부 작업실과 외부 휴식 데크를 연속적으로 연결합니다.',
+      },
+    };
+    const floorTabs = document.querySelectorAll('.floor-tab');
+    const planImg = document.getElementById('plan-img');
+    const planMeta = document.getElementById('plan-active-meta');
+    const planNote = document.getElementById('plan-note');
+
+    floorTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const data = PLANS[tab.dataset.floor];
+        floorTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        planImg.src = data.src;
+        planMeta.textContent = data.meta;
+        planNote.textContent = data.note;
+      });
+    });
+
+    // Active chapter highlight
+    const chapterLinks = document.querySelectorAll('.chapter-link');
+    chapterLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        chapterLinks.forEach((l) => l.classList.toggle('is-active', l === link));
+      });
+    });
+  </script>
+</body>
+</html>
