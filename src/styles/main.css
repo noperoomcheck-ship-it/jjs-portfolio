@@ -3360,6 +3360,53 @@ html.has-reticle-cursor select {
   background: #ffffff;
 }
 
+/* DAANGN 4:3 iPad Proposal Reader & P-실무 Lead Video */
+.jjs-proposal-reader {
+  margin-bottom: 32px;
+}
+
+.jjs-proposal-stage .jjs-detail-img-btn {
+  padding: 0;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: #ffffff;
+}
+
+.jjs-proposal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.jjs-proposal-btn {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--aw-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  color: #111111;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.jjs-proposal-btn:hover {
+  color: #163024;
+}
+
+.jjs-proposal-page {
+  font-family: var(--aw-font-mono);
+  font-size: 11px;
+  color: #666666;
+  letter-spacing: 0.08em;
+}
+
+.jjs-video-lead {
+  margin-bottom: 24px;
+  background: #111111;
+}
+
 @media (max-width: 720px) {
   .jjs-story-row.cols-2,
   .jjs-story-row.cols-3,

@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   DetailViewMode,
   ProjectCategory,
   ProjectItem,
 } from '../types/portfolio';
-import { isLightPaperDiagram } from '../utils/media';
-import { BeforeAfterSlider } from './BeforeAfterSlider';
 import type { LightboxPayload } from './MediaLightbox';
 
 const PRIMARY_ORDER = [
@@ -25,6 +23,25 @@ interface StoryRow {
   cols: 1 | 2 | 3 | '2-asym';
   items: StoryPlate[];
 }
+
+const DAANGN_PROPOSAL_PAGES = Array.from(
+  { length: 21 },
+  (_, i) => `./assets/works/daangn-node/proposal/p${String(i + 1).padStart(2, '0')}.jpg`
+);
+
+const P_SEMESTER_PPT_SLIDES: StoryRow[] = Array.from({ length: 6 }, (_, pairIdx) => ({
+  cols: 2 as const,
+  items: [
+    {
+      src: `./assets/works/sangdaewon/ppt/s${String(pairIdx * 2 + 1).padStart(2, '0')}.jpg`,
+      aspect: '16 / 9',
+    },
+    {
+      src: `./assets/works/sangdaewon/ppt/s${String(pairIdx * 2 + 2).padStart(2, '0')}.jpg`,
+      aspect: '16 / 9',
+    },
+  ],
+}));
 
 const STORYTELLING_LAYOUTS: Record<string, StoryRow[]> = {
   'memorial-hall-gacheon': [
@@ -67,9 +84,9 @@ const STORYTELLING_LAYOUTS: Record<string, StoryRow[]> = {
     {
       cols: 3,
       items: [
-        { src: './assets/drawings/flaneur-1f-plan.svg', isDrawing: true, aspect: '4 / 3' },
-        { src: './assets/drawings/flaneur-2f-plan.svg', isDrawing: true, aspect: '4 / 3' },
-        { src: './assets/drawings/flaneur-3f-plan.svg', isDrawing: true, aspect: '4 / 3' },
+        { src: './assets/drawings/flaneur-1f-clean.png', isDrawing: true, aspect: '4 / 3' },
+        { src: './assets/drawings/flaneur-2f-clean.png', isDrawing: true, aspect: '4 / 3' },
+        { src: './assets/drawings/flaneur-3f-clean.png', isDrawing: true, aspect: '4 / 3' },
       ],
     },
     {
@@ -80,34 +97,8 @@ const STORYTELLING_LAYOUTS: Record<string, StoryRow[]> = {
       ],
     },
   ],
+  // DAANGN: iPad Proposal Reader at top (rendered below) + 9 Figma-selected drawings sequentially
   'daangn-node-pavilion': [
-    {
-      cols: 1,
-      items: [{ src: './assets/works/daangn-node/p01_img004_4003x4096.jpeg' }],
-    },
-    {
-      cols: 3,
-      items: [
-        { src: './assets/works/daangn-node/p01_img005_819x1260.jpeg', aspect: '2 / 3' },
-        { src: './assets/works/daangn-node/p01_img013_1024x1536.jpeg', aspect: '2 / 3' },
-        { src: './assets/works/daangn-node/p01_img027_819x1260.jpeg', aspect: '2 / 3' },
-      ],
-    },
-    {
-      cols: 2,
-      items: [
-        { src: './assets/works/daangn-node/p01_img012_2467x4096.jpeg', aspect: '3 / 5' },
-        { src: './assets/works/daangn-node/p01_img031_2467x4096.jpeg', aspect: '3 / 5' },
-      ],
-    },
-    {
-      cols: 3,
-      items: [
-        { src: './assets/works/daangn-node/p01_img001_1024x1024.jpeg', aspect: '1 / 1' },
-        { src: './assets/works/daangn-node/p01_img021_714x774.jpeg', aspect: '1 / 1' },
-        { src: './assets/works/daangn-node/p01_img011_576x1024.jpeg', aspect: '1 / 1' },
-      ],
-    },
     {
       cols: 2,
       items: [
@@ -138,6 +129,7 @@ const STORYTELLING_LAYOUTS: Record<string, StoryRow[]> = {
       ],
     },
   ],
+  'sangdaewon-senior-interior': P_SEMESTER_PPT_SLIDES,
 };
 
 function getSimpleTitle(project: ProjectItem): string {
@@ -212,6 +204,7 @@ export function DetailDrawer({
   void onChangeDetailMode;
 
   const panelRef = useRef<HTMLElement | null>(null);
+  const [proposalIdx, setProposalIdx] = useState(0);
 
   const orderedProjects = useMemo(() => {
     const out: ProjectItem[] = [];
@@ -224,6 +217,7 @@ export function DetailDrawer({
 
   useEffect(() => {
     if (!project) return;
+    setProposalIdx(0);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     if (panelRef.current) panelRef.current.scrollTop = 0;
@@ -245,9 +239,10 @@ export function DetailDrawer({
 
   if (!project) return null;
 
-  const video = project.embeddedDeliverables?.video;
   const cleanTitle = getSimpleTitle(project);
-  const storyRows = STORYTELLING_LAYOUTS[project.slug];
+  const storyRows = STORYTELLING_LAYOUTS[project.slug] || [];
+  const isDaangn = project.slug === 'daangn-node-pavilion';
+  const isPSemester = project.slug === 'sangdaewon-senior-interior';
 
   return (
     <section
@@ -300,89 +295,99 @@ export function DetailDrawer({
             </p>
           </header>
 
-          {video?.filePath && (
-            <div className="jjs-detail-plate">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster={video.posterUrl || undefined}
-                className="jjs-detail-video"
-              >
-                <source src={video.filePath} type="video/mp4" />
-              </video>
+          {/* DAANGN: iPad 4:3 Proposal Reader */}
+          {isDaangn && (
+            <div className="jjs-proposal-reader">
+              <div className="jjs-proposal-stage">
+                <button
+                  type="button"
+                  className="jjs-detail-img-btn is-paper-mat"
+                  onClick={() =>
+                    onOpenLightbox({
+                      src: DAANGN_PROPOSAL_PAGES[proposalIdx],
+                      title: `${cleanTitle} Proposal (${proposalIdx + 1}/${DAANGN_PROPOSAL_PAGES.length})`,
+                      isPaperDiagram: true,
+                    })
+                  }
+                >
+                  <img
+                    src={DAANGN_PROPOSAL_PAGES[proposalIdx]}
+                    alt={`${cleanTitle} 제안서 ${proposalIdx + 1}페이지`}
+                  />
+                </button>
+              </div>
+              <div className="jjs-proposal-controls no-print">
+                <button
+                  type="button"
+                  className="jjs-proposal-btn"
+                  onClick={() =>
+                    setProposalIdx((i) => (i - 1 + DAANGN_PROPOSAL_PAGES.length) % DAANGN_PROPOSAL_PAGES.length)
+                  }
+                >
+                  ← Prev
+                </button>
+                <span className="jjs-proposal-page">
+                  {String(proposalIdx + 1).padStart(2, '0')} / {DAANGN_PROPOSAL_PAGES.length}
+                </span>
+                <button
+                  type="button"
+                  className="jjs-proposal-btn"
+                  onClick={() =>
+                    setProposalIdx((i) => (i + 1) % DAANGN_PROPOSAL_PAGES.length)
+                  }
+                >
+                  Next →
+                </button>
+              </div>
             </div>
           )}
 
-          {storyRows ? (
-            <div className="jjs-story-flow">
-              {storyRows.map((row, rIdx) => (
-                <div
-                  key={`${project.slug}-row-${rIdx}`}
-                  className={`jjs-story-row cols-${row.cols}`}
-                >
-                  {row.items.map((plate, pIdx) => (
-                    <figure key={`${plate.src}-${pIdx}`} className="jjs-detail-plate">
-                      <button
-                        type="button"
-                        className={`jjs-detail-img-btn ${
-                          plate.isDrawing ? 'is-paper-mat is-drawing' : ''
-                        }`}
-                        style={plate.aspect ? { aspectRatio: plate.aspect } : undefined}
-                        onClick={() =>
-                          onOpenLightbox({
-                            src: plate.src,
-                            title: cleanTitle,
-                            isPaperDiagram: Boolean(plate.isDrawing),
-                          })
-                        }
-                      >
-                        <img src={plate.src} alt={cleanTitle} loading="lazy" />
-                      </button>
-                    </figure>
-                  ))}
-                </div>
-              ))}
+          {/* P-실무: Video Player above PPT Slides */}
+          {isPSemester && (
+            <div className="jjs-detail-plate jjs-video-lead">
+              <video
+                src="./assets/works/sangdaewon/p-semester-film.mp4"
+                controls
+                playsInline
+                autoPlay
+                muted
+                loop
+                preload="metadata"
+                className="jjs-detail-video"
+              />
             </div>
-          ) : (
-            <div className="jjs-detail-stream">
-              {project.gallery.map((item) => {
-                if (item.mediaType === 'before_after' && item.beforeUrl && item.afterUrl) {
-                  return (
-                    <figure key={item.id} className="jjs-detail-plate">
-                      <BeforeAfterSlider
-                        title={item.title || cleanTitle}
-                        beforeUrl={item.beforeUrl}
-                        afterUrl={item.afterUrl}
-                        requiresLightPaperMat={item.requiresLightPaperMat}
-                      />
-                    </figure>
-                  );
-                }
-                if (!item.url) return null;
-                const lightMat =
-                  item.requiresLightPaperMat || isLightPaperDiagram(item.url);
+          )}
 
-                return (
-                  <figure key={item.id} className="jjs-detail-plate">
+          {/* Storytelling Rows (Photos + Clean Drawings / PPT Slides) */}
+          <div className="jjs-story-flow">
+            {storyRows.map((row, rIdx) => (
+              <div
+                key={`${project.slug}-row-${rIdx}`}
+                className={`jjs-story-row cols-${row.cols}`}
+              >
+                {row.items.map((plate, pIdx) => (
+                  <figure key={`${plate.src}-${pIdx}`} className="jjs-detail-plate">
                     <button
                       type="button"
-                      className={`jjs-detail-img-btn ${lightMat ? 'is-paper-mat' : ''}`}
+                      className={`jjs-detail-img-btn ${
+                        plate.isDrawing ? 'is-paper-mat is-drawing' : ''
+                      }`}
+                      style={plate.aspect ? { aspectRatio: plate.aspect } : undefined}
                       onClick={() =>
                         onOpenLightbox({
-                          src: item.url!,
-                          title: item.title || cleanTitle,
-                          isPaperDiagram: lightMat,
+                          src: plate.src,
+                          title: cleanTitle,
+                          isPaperDiagram: Boolean(plate.isDrawing),
                         })
                       }
                     >
-                      <img src={item.url} alt={item.title || cleanTitle} loading="lazy" />
+                      <img src={plate.src} alt={cleanTitle} loading="lazy" />
                     </button>
                   </figure>
-                );
-              })}
-            </div>
-          )}
+                ))}
+              </div>
+            ))}
+          </div>
         </article>
       </div>
     </section>
