@@ -881,7 +881,7 @@
         "crossTrackSyncNote": "어르신 성함 비식별 유지 / 팀원 역할 분담 표 제외 / Before 현장 실사 4컷 + 흑백 선화 4종 선반영 (최신 가구 단가·After 사진 대기)"
       },
       "coverMedia": {
-        "thumbnailUrl": "./assets/works/sangdaewon/cover_concept.png",
+        "thumbnailUrl": "./assets/works/sangdaewon/ppt/s01.jpg",
         "alt": "바닥에서 의자로 삶의 고도를 높인 상대원3동 주거 공간 개선 컨셉 아트워크",
         "aspectRatio": "4:3",
         "fallbackKeyword": "04 / SANGDAEWON",
@@ -933,9 +933,9 @@
               "caption": "Before 현장 실사 02 — 반지하 안방 저상 잠자리와 7kg 반려견 공존 생활"
             },
             {
-              "type": "sketch_diagram",
-              "url": "./assets/diagrams/lifestyle_comparison_sketch.svg",
-              "caption": "Vector SVG — Before ↔ After 생활 고도(FL·SEAT·WAIST·EYE) 보조선 비교"
+              "type": "ppt_slide",
+              "url": "./assets/works/sangdaewon/ppt/s01.jpg",
+              "caption": "3조 최종 발표 자료 — 굽은 하루를 펴다 (Aging in Place)"
             }
           ]
         },
@@ -949,18 +949,6 @@
         }
       ],
       "gallery": [
-        {
-          "id": "sd-gal-ba",
-          "mediaType": "before_after",
-          "stage": "stage1",
-          "title": "Before ↔ After 어르신·반려견 생활 고도 상승 흑백 선화 비교",
-          "caption": "슬라이더를 움직여 바닥 좌식/숙임(Before)에서 입식 식탁·눈높이 시선·깔끔한 공간(After)으로의 변화를 비교해 보세요.",
-          "url": "./assets/diagrams/lifestyle_comparison_sketch.svg",
-          "beforeUrl": "./assets/diagrams/lifestyle_before_sketch.svg",
-          "afterUrl": "./assets/diagrams/lifestyle_after_sketch.svg",
-          "aspectRatio": "16:10",
-          "requiresLightPaperMat": true
-        },
         {
           "id": "sd-gal-photo-01",
           "mediaType": "image",
@@ -996,46 +984,6 @@
           "caption": "눈높이 아래로 내려앉은 TV 시선과 바닥 사료 그릇 주변 수납 정리가 필요한 현장 실사",
           "url": "./assets/sangdaewon/03_tv_stand.png",
           "aspectRatio": "4:3"
-        },
-        {
-          "id": "sd-gal-entrance",
-          "mediaType": "image",
-          "stage": "stage1",
-          "title": "Sketch 04 — 현관문 인근 집중 개선 Before / After 선화 (SVG)",
-          "caption": "한 발 서기 위험 동선 → 착화 벤치(+420~450mm)·우드 안전바(+800~850mm)·허리 높이 선반·반려견 안전 매트 (* 목표 기준치)",
-          "url": "./assets/diagrams/entrance_detail_sketch.svg",
-          "aspectRatio": "16:10",
-          "requiresLightPaperMat": true
-        },
-        {
-          "id": "sd-gal-comp",
-          "mediaType": "image",
-          "stage": "stage1",
-          "title": "Sketch 03 — Before / After 생활 고도(FL·SEAT·WAIST·EYE) 비교 선화 (SVG)",
-          "caption": "바닥(FL) 중심 좌식·허리 숙임에서 착좌(SEAT)·허리(WAIST)·눈높이(EYE) 기준선으로 올라선 일상 장면 (* 목표 기준치)",
-          "url": "./assets/diagrams/lifestyle_comparison_sketch.svg",
-          "aspectRatio": "16:10",
-          "requiresLightPaperMat": true
-        },
-        {
-          "id": "sd-gal-before",
-          "mediaType": "image",
-          "stage": "stage1",
-          "title": "Sketch 01 — Before 바닥 중심 식사·낮은 수납 숙임 진단 선화 (SVG)",
-          "caption": "좌식 식사와 낮은 하부장 반복 굴곡으로 척추·심장 부담이 누적되는 개선 전 일상 모습",
-          "url": "./assets/diagrams/lifestyle_before_sketch.svg",
-          "aspectRatio": "16:10",
-          "requiresLightPaperMat": true
-        },
-        {
-          "id": "sd-gal-after",
-          "mediaType": "image",
-          "stage": "stage1",
-          "title": "Sketch 02 — After 입식 식탁·정돈된 수납·반려견 안락 존 선화 (SVG)",
-          "caption": "입식 테이블(+720~750mm)·선반형 오픈 수납·눈높이 TV·반려견 쿠션이 조화된 개선 후 안방",
-          "url": "./assets/diagrams/lifestyle_after_sketch.svg",
-          "aspectRatio": "16:10",
-          "requiresLightPaperMat": true
         }
       ],
       "embeddedDeliverables": {
@@ -1045,7 +993,7 @@
           "title": "상대원3동 디자이너형 무내레이션 영상 (로파이 BGM · 스케치 모션 · 자막)",
           "filePath": "",
           "embedUrl": "",
-          "posterUrl": "./assets/diagrams/lifestyle_comparison_sketch.png",
+          "posterUrl": "./assets/works/sangdaewon/ppt/s01.jpg",
           "captionsPath": "",
           "statusNote": "Stage 2: 로파이 BGM 선곡 및 Before/After 사진 수령 후 MP4 + WebVTT(.vtt) 자막 연동"
         },

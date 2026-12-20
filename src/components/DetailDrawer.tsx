@@ -29,19 +29,25 @@ const DAANGN_PROPOSAL_PAGES = Array.from(
   (_, i) => `./assets/works/daangn-node/proposal/p${String(i + 1).padStart(2, '0')}.jpg`
 );
 
-const P_SEMESTER_PPT_SLIDES: StoryRow[] = Array.from({ length: 6 }, (_, pairIdx) => ({
-  cols: 2 as const,
-  items: [
-    {
-      src: `./assets/works/sangdaewon/ppt/s${String(pairIdx * 2 + 1).padStart(2, '0')}.jpg`,
-      aspect: '16 / 9',
-    },
-    {
-      src: `./assets/works/sangdaewon/ppt/s${String(pairIdx * 2 + 2).padStart(2, '0')}.jpg`,
-      aspect: '16 / 9',
-    },
-  ],
-}));
+const P_SEMESTER_PPT_SLIDES: StoryRow[] = [
+  {
+    cols: 1,
+    items: [{ src: './assets/works/sangdaewon/ppt/s01.jpg', aspect: '16 / 9' }],
+  },
+  ...Array.from({ length: 10 }, (_, pairIdx) => ({
+    cols: 2 as const,
+    items: [
+      {
+        src: `./assets/works/sangdaewon/ppt/s${String(pairIdx * 2 + 2).padStart(2, '0')}.jpg`,
+        aspect: '16 / 9',
+      },
+      {
+        src: `./assets/works/sangdaewon/ppt/s${String(pairIdx * 2 + 3).padStart(2, '0')}.jpg`,
+        aspect: '16 / 9',
+      },
+    ],
+  })),
+];
 
 const STORYTELLING_LAYOUTS: Record<string, StoryRow[]> = {
   'memorial-hall-gacheon': [
