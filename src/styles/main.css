@@ -3313,6 +3313,61 @@ html.has-reticle-cursor select {
   max-height: 78vh;
 }
 
+/* Line-Aligned Per-Project Storytelling Rows */
+.jjs-story-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jjs-story-row {
+  display: grid;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.jjs-story-row.cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.jjs-story-row.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jjs-story-row.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jjs-story-row.cols-2-asym {
+  grid-template-columns: 0.72fr 1.28fr;
+  align-items: start;
+}
+
+.jjs-story-row .jjs-detail-img-btn {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.jjs-story-row .jjs-detail-img-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jjs-story-row .jjs-detail-img-btn.is-drawing img {
+  object-fit: contain;
+  background: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .jjs-story-row.cols-2,
+  .jjs-story-row.cols-3,
+  .jjs-story-row.cols-2-asym {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .jjs-oftn-grid {
     grid-template-columns: 1fr;
