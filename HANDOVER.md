@@ -51,3 +51,13 @@
 - `%USERPROFILE%\OneDrive\바탕 화면\가천대학교\`
 - 전체 폴더·파일 인덱스는 `%USERPROFILE%\OneDrive\Antigravity_Sync\GACHON_PROJECTS_ARCHIVE.md` 참고.
 - Figma 포트폴리오 파일: `02_Portfolio_Website` (`PuSzB0iNbpEp980CeEinYD`)
+
+## [2026-12-21] Desktop Session Update (`jjs-portfolio`)
+- **UI & Drawing Refinements (`src/styles/main.css`)**:
+  - Removed `1px` border/frame from architectural drawings (`.is-paper-mat`, `.is-drawing`) in Detail view so drawings float borderless on `#FFFFFF`.
+  - Refined editorial body typography, Deep Green section kicker contrast, story flow gap, and frosted close pill.
+- **About Drawer & Resume (`src/data/portfolio.json`, `src/components/AboutSplitDrawer.tsx`)**:
+  - Updated email to `jinseuk9958@daum.net`.
+  - Removed the placeholder `Slots` row from `AboutSplitDrawer.tsx` and added conditional `Awards` ledger rendering.
+  - Added `실내건축학과 소학회 '나누다' 회장` (`2026`) under `experiences` and `제19회 공간디자인대전 특선` (`2026`) under `awardsAndCertifications`.
+- **Verification**: Verified via `npm.cmd run build` and clean origin `vite preview` (`http://localhost:5174/`), then pushed to `origin/main` for Vercel auto-deploy.

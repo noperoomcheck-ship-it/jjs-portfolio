@@ -202,7 +202,7 @@
       "monogramCaption": "CINEMATIC DESIGNER, J.J.S."
     },
     "contactAndLinks": {
-      "email": "studio@archive.local",
+      "email": "jinseuk9958@daum.net",
       "location": "Seoul / Seongnam, KR",
       "instagram": "",
       "behance": "",
@@ -230,6 +230,13 @@
     ],
     "experiences": [
       {
+        "title": "실내건축학과 소학회 '나누다' 회장",
+        "organization": "가천대학교 실내건축학과",
+        "period": "2026",
+        "type": "학회 · 봉사 총괄",
+        "description": "성남시 상대원3동 복지회관 리모델링 재능기부 봉사 및 소학회 운영 총괄"
+      },
+      {
         "title": "상대원3동 어르신 댁 인테리어 개선 P-학기제",
         "organization": "성남시 상대원3동 리빙 랩 (Team 3)",
         "period": "2026.09 — 2026.12",
@@ -237,7 +244,14 @@
         "description": "81세 어르신(위암 수술·척추/심장 질환)·7kg 반려견 동거 1.5룸 반지하 안방·현관 5:5 생활 고도 상승 설계"
       }
     ],
-    "awardsAndCertifications": [],
+    "awardsAndCertifications": [
+      {
+        "title": "제19회 공간디자인대전 특선",
+        "issuer": "공간디자인대전",
+        "date": "2026",
+        "note": "당근 노드 프로젝트 (DAANGN)"
+      }
+    ],
     "skills": [
       {
         "category": "2D CAD & DRAFTING",

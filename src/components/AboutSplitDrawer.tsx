@@ -110,6 +110,27 @@ export function AboutSplitDrawer({
             </div>
           </section>
 
+          {resume.awardsAndCertifications.length > 0 && (
+            <section>
+              <div className="drawer-section-kicker">Awards</div>
+              <div className="ledger-table">
+                {resume.awardsAndCertifications.map((award, i) => (
+                  <div key={`award-${i}`} className="ledger-row">
+                    <div className="ledger-key">{award.date}</div>
+                    <div className="ledger-val">
+                      <strong>{award.title}</strong>
+                      {(award.issuer || award.note) && (
+                        <div className="ledger-sub">
+                          {[award.issuer, award.note].filter(Boolean).join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section>
             <div className="drawer-section-kicker">Tools &amp; Expansion</div>
             <div className="ledger-table">
@@ -121,12 +142,6 @@ export function AboutSplitDrawer({
                   </div>
                 </div>
               ))}
-              <div className="ledger-row">
-                <div className="ledger-key">Slots</div>
-                <div className="ledger-val">
-                  추가 프로젝트 폴더 연동 및 예비 아카이브 슬롯(05–06) 확장 지원
-                </div>
-              </div>
             </div>
           </section>
 
